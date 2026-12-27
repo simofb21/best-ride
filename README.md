@@ -57,6 +57,11 @@ Carica un file `.fit` o `.zip` generato dal tuo ciclocomputer. L'app estrae auto
 - Tempo nelle zone di potenza e frequenza cardiaca
 - Analisi dei lap
 
+### Condivisione social e report per il coach
+Nell’ultima attività apri **Condividi sui social**. L’anteprima della storia (PNG 1080 × 1920) mostra il logo Best Ride, il nome, il percorso GPS, la distanza, la velocità media, la potenza media e la durata quando disponibili. Puoi nascondere ogni voce e aggiungere dislivello e frequenza cardiaca media. Controlla il percorso prima di pubblicare, perché può rivelare dove abiti. Scarica il PNG o usa il menu di condivisione del dispositivo, se supportato.
+
+**Report per il coach** scarica un PNG o un PDF A4 con i pannelli dell’attività, inclusa l’analisi AI se pronta. La mappa è esclusa. Le scelte per i social valgono solo per la storia.
+
 ### Personal Records
 Ogni attività viene confrontata automaticamente con lo storico personale. Quando viene rilevato un miglioramento:
 - Viene evidenziato il nuovo record con medaglia (oro/argento/bronzo)
@@ -224,6 +229,11 @@ Upload a `.fit` or `.zip` file from your bike computer. The app automatically ex
 - GPS route map
 - Time in power and heart rate zones
 - Lap analysis
+
+### Social sharing and coach reports
+Open **Share on social** in your latest activity. The story preview (1080 × 1920 PNG) shows the Best Ride logo, activity name, GPS route, distance, average speed, average power and duration when available. Hide individual items or add elevation gain and average heart rate. Check the route before posting as it may reveal your home location. Download the PNG or use the device share menu where supported.
+
+**Coach report** downloads a PNG or A4 PDF of the activity panels, including the AI analysis when ready. The map is excluded. Social selections apply only to the story.
 
 ### Personal Records
 Every activity is automatically compared against your history. When a new record is detected:

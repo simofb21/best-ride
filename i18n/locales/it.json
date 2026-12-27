@@ -1,4 +1,19 @@
 {
+  "sharing": {
+    "social": "Condividi sui social",
+    "coach": "Report per il coach",
+    "png": "Scarica immagine PNG",
+    "pdf": "Scarica report PDF",
+    "choose": "Cosa vuoi condividere?",
+    "name": "Nome attività",
+    "gps": "Percorso GPS",
+    "empty": "Scegli almeno un elemento",
+    "send": "Condividi",
+    "close": "Chiudi",
+    "error": "Esportazione non riuscita. Riprova.",
+    "preview": "Anteprima storia",
+    "unavailable": "Non disponibile"
+  },
   "navbar": {
     "tutorial": "Tutorial",
     "playGame": "Gioca",

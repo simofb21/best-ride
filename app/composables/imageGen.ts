@@ -1,401 +1,230 @@
-import html2canvas from "html2canvas";
+import type { ActivitySummary } from "~~/shared/types/activity";
 
-function formatDuration(seconds: number): string {
-  if (!seconds) return "00:00";
-  const h = Math.floor(seconds / 3600);
-  const m = Math.floor((seconds % 3600) / 60);
-  const s = Math.floor(seconds % 60);
-  return h > 0
-    ? `${h}h ${m.toString().padStart(2, "0")}m`
-    : `${m}m ${s.toString().padStart(2, "0")}s`;
+export type Point = [number, number] | { lat: number; lng: number };
+type Metric = { key: string; value: string; unit: string; label: string };
+
+export function socialMetrics(a: ActivitySummary, locale: string, t: (key: string) => string) {
+  const values: Metric[] = [];
+  function add(key: string, n: number, unit: string, decimals = 0) {
+    if (!Number.isFinite(n) || n < 0 || (!n && ["avgPower", "avgHeartRate"].includes(key))) return;
+    const value = key === "duration"
+      ? [Math.floor(n / 3600), Math.floor(n / 60) % 60, n % 60]
+          .map(v => String(v).padStart(2, "0")).join(":")
+      : n.toLocaleString(locale, { maximumFractionDigits: decimals });
+    values.push({ key, value, unit, label: t("activity.stats." + key) });
+  }
+  add("distance", a.distance, "km", 2);
+  add("avgSpeed", a.average_speed, "km/h", 2);
+  add("avgPower", a.average_watts, "W");
+  add("duration", Math.round(a.duration ?? NaN), "");
+  add("elevationGain", a.elevation_gain, "m");
+  add("avgHeartRate", a.average_heartrate, "bpm");
+  return values;
 }
 
-function hexToRgba(hex: string, alpha: number): string {
-  let c = hex.replace("#", "").trim();
-  if (c.length === 3)
-    c = c
-      .split("")
-      .map((x) => x + x)
-      .join("");
-  if (c.length === 8) c = c.substring(0, 6);
-  const num = parseInt(c, 16);
-  if (isNaN(num)) return `rgba(13, 19, 15, ${alpha})`;
-  const r = (num >> 16) & 255;
-  const g = (num >> 8) & 255;
-  const b = num & 255;
-  return `rgba(${r}, ${g}, ${b}, ${alpha})`;
+export function projectTrack(track: Point[] = []) {
+  const points = track.map(p => Array.isArray(p) ? { lat: p[0], lng: p[1] } : p)
+    .filter(p => Number.isFinite(p?.lat) && Number.isFinite(p?.lng) && Math.abs(p.lat) <= 90 && Math.abs(p.lng) <= 180);
+  if (points.length < 2) return [];
+  let west = Infinity, east = -Infinity, south = Infinity, north = -Infinity;
+  for (const { lat, lng } of points) {
+    west = Math.min(west, lng);
+    east = Math.max(east, lng);
+    south = Math.min(south, lat);
+    north = Math.max(north, lat);
+  }
+  if (west === east && north === south) return [];
+  const aspect = Math.cos((north + south) * Math.PI / 360);
+  return points.map(({ lat, lng }) => ({
+    x: (lng - (west + east) / 2) * aspect,
+    y: (north + south) / 2 - lat,
+  }));
 }
 
-/**
- * Disegna la mappa GPS con effetto Neon ad Altissimo Contrasto
- */
-function drawGpsPolyline(
-  ctx: CanvasRenderingContext2D,
-  gpsTrack: any[],
-  width: number,
-  height: number,
-  neonColor: string,
-) {
-  if (!gpsTrack || gpsTrack.length < 2) return;
-
-  const points: [number, number][] = gpsTrack.map((pt) =>
-    Array.isArray(pt) ? [pt[0], pt[1]] : [pt.lat, pt.lng],
-  );
-
-  let minLat = Infinity,
-    maxLat = -Infinity;
-  let minLng = Infinity,
-    maxLng = -Infinity;
-
-  points.forEach(([lat, lng]) => {
-    if (lat < minLat) minLat = lat;
-    if (lat > maxLat) maxLat = lat;
-    if (lng < minLng) minLng = lng;
-    if (lng > maxLng) maxLng = lng;
-  });
-
-  const padding = 100;
-  const drawWidth = width - padding * 2;
-  const drawHeight = height - padding * 2;
-
-  const deltaLng = maxLng - minLng || 0.0001;
-  const deltaLat = maxLat - minLat || 0.0001;
-
-  const scale = Math.min(drawWidth / deltaLng, drawHeight / deltaLat);
-  const offsetX = (width - deltaLng * scale) / 2;
-  const offsetY = (height - deltaLat * scale) / 2;
-
-  ctx.save();
-
-  // 1. Alone/Glow esterno molto marcato
-  ctx.shadowColor = neonColor;
-  ctx.shadowBlur = 45;
-  ctx.strokeStyle = neonColor;
-  ctx.lineWidth = 14;
-  ctx.lineCap = "round";
-  ctx.lineJoin = "round";
-
-  ctx.beginPath();
-  points.forEach(([lat, lng], idx) => {
-    const x = offsetX + (lng - minLng) * scale;
-    const y = height - (offsetY + (lat - minLat) * scale);
-
-    if (idx === 0) ctx.moveTo(x, y);
-    else ctx.lineTo(x, y);
-  });
-  ctx.stroke();
-
-  // 2. Anima interna brillante (effetto tubo neon)
-  ctx.shadowBlur = 5;
-  ctx.strokeStyle = "#ffffff";
-  ctx.lineWidth = 4;
-  ctx.stroke();
-
-  ctx.restore();
-}
-
-export async function generateSocialImage(
-  activity: any,
-  gpsTrack: any[] | undefined,
-  currentLocale: string = "it",
-) {
+export async function generateSocialImage(title: string, route: ReturnType<typeof projectTrack>, stats: Metric[]) {
+  const logo = new Image();
+  logo.src = "/logo.png";
+  await logo.decode();
   const canvas = document.createElement("canvas");
   canvas.width = 1080;
   canvas.height = 1920;
-  const ctx = canvas.getContext("2d");
-  if (!ctx || !activity) return;
+  const c = canvas.getContext("2d")!;
+  const green = "#4ade80";
+  const bg = c.createRadialGradient(520, 740, 0, 520, 740, 1040);
+  bg.addColorStop(0, "#10492f");
+  bg.addColorStop(1, "#040b08");
+  c.fillStyle = bg;
+  c.fillRect(0, 0, 1080, 1920);
+  c.fillStyle = "#83ffb42b";
+  for (let x = 28; x < 1080; x += 32)
+    for (let y = 16; y < 1920; y += 32) c.fillRect(x, y, 2, 2);
 
-  // Legge le variabili CSS del tema
-  const style = getComputedStyle(document.documentElement);
-  const getVar = (name: string, fallback: string) =>
-    style.getPropertyValue(name).trim() || fallback;
+  // Retain the white crest and wordmark over the gradient.
+  const stamp = document.createElement("canvas");
+  stamp.width = 218;
+  stamp.height = 190;
+  const ink = stamp.getContext("2d")!;
+  ink.drawImage(logo, 195, 0, 585, 510, 0, 0, 218, 190);
+  const mark = ink.getImageData(0, 0, 218, 190);
+  for (let i = 0; i < mark.data.length; i += 4) {
+    mark.data[i + 3] = (mark.data[i]! - 35) * 255 / 220;
+    mark.data.fill(255, i, i + 3);
+  }
+  ink.putImageData(mark, 0, 0);
+  c.drawImage(stamp, 431, 94);
 
-  const bgColor = getVar("--bg", "#000000");
-  const surfaceColor = getVar("--surface", "#0d130f");
-  const borderColor = getVar("--border", "#22302a");
-  const textColor = getVar("--text", "#ffffff");
-  const textMutedColor = getVar("--text-muted", "#8fa196");
-  const accentColor = getVar("--accent", "#22c55e");
+  c.textAlign = "center";
+  c.fillStyle = "white";
+  c.font = title.length > 65 ? "800 42px system-ui" : "800 72px system-ui";
+  const lines = [""];
+  for (const char of title.trim().split(/(\s+)/)) {
+    const last = lines.length - 1;
+    if (lines[last] && c.measureText(lines[last] + char).width > 940) lines.push(char.trim());
+    else lines[last] += char;
+  }
+  lines.slice(0, 3).forEach((line, i) =>
+    c.fillText(line + (i === 2 && lines.length > 3 ? "…" : ""), 540, 380 + i * 80, 940));
 
-  // Colore Neon ultra acceso per la traccia GPS (Cyan / Verde brillante)
-  const neonMapColor = "#00f0ff";
-
-  // Card semi-trasparenti per far risaltare la traccia
-  const cardBg = hexToRgba(surfaceColor, 0.65);
-  const cardBorder = hexToRgba(borderColor, 0.75);
-
-  const isIt = currentLocale.startsWith("it");
-  const labels = {
-    distance: isIt ? "DISTANZA" : "DISTANCE",
-    time: isIt ? "TEMPO" : "TIME",
-    avgSpeed: isIt ? "VELOCITÀ MEDIA" : "AVG SPEED",
-    avgPower: isIt ? "POTENZA MEDIA" : "AVG POWER",
-    fallbackTitle: isIt ? "Attività Ciclismo" : "Cycling Activity",
-  };
-
-  // Sfondo scuro
-  ctx.fillStyle = bgColor;
-  ctx.fillRect(0, 0, 1080, 1920);
-
-  // Disegno della traccia GPS in primissimo piano
-  if (gpsTrack && gpsTrack.length > 0) {
-    drawGpsPolyline(ctx, gpsTrack, 1080, 1920, neonMapColor);
+  const top = title ? 350 + Math.min(lines.length, 3) * 80 : 340;
+  const rows = Math.ceil(stats.length / 2);
+  const height = route.length ? 220 : Math.min(380, (1740 - top) / Math.max(rows, 1));
+  const bottom = route.length ? 1740 - rows * height : (top + 1740 - rows * height) / 2;
+  if (route.length) {
+    let radiusX = 0, radiusY = 0;
+    for (const p of route) {
+      radiusX = Math.max(radiusX, Math.abs(p.x));
+      radiusY = Math.max(radiusY, Math.abs(p.y));
+    }
+    const scale = Math.min(415 / radiusX, ((bottom - top) / 2 - 70) / radiusY);
+    const mid = (top + bottom) / 2;
+    c.lineJoin = c.lineCap = "round";
+    c.beginPath();
+    for (const p of route) c.lineTo(540 + p.x * scale, mid + p.y * scale);
+    c.shadowColor = green;
+    c.shadowBlur = 32;
+    c.lineWidth = 15;
+    c.strokeStyle = "#22c55e";
+    c.stroke();
+    c.shadowBlur = 0;
+    c.lineWidth = 6;
+    c.strokeStyle = "#d1ffe1";
+    c.stroke();
+    for (const p of [route[0]!, route.at(-1)!]) {
+      c.beginPath();
+      c.arc(540 + p.x * scale, mid + p.y * scale, 15, 0, Math.PI * 2);
+      c.fillStyle = "#07140d";
+      c.fill();
+      c.stroke();
+    }
   }
 
-  // Gradiente di sfondo minimalista per mantenere il contrasto
-  const overlay = ctx.createLinearGradient(0, 0, 0, 1920);
-  overlay.addColorStop(0, hexToRgba(bgColor, 0.7));
-  overlay.addColorStop(0.5, hexToRgba(bgColor, 0.15));
-  overlay.addColorStop(1, hexToRgba(bgColor, 0.75));
-  ctx.fillStyle = overlay;
-  ctx.fillRect(0, 0, 1080, 1920);
-
-  // HEADER & TITOLO PERSONALIZZATO DALL'UTENTE
-  ctx.textAlign = "center";
-
-  ctx.fillStyle = accentColor;
-  ctx.font = "bold 44pt Inter, sans-serif";
-  ctx.fillText("BEST RIDE", 540, 150);
-
-  // Recupera il titolo reale impostato dall'utente
-  const userTitle =
-    activity.title ||
-    activity.name ||
-    activity.custom_name ||
-    activity.activity_name ||
-    labels.fallbackTitle;
-
-  ctx.fillStyle = textColor;
-  ctx.font = "bold 48pt Inter, sans-serif";
-  const displayTitle =
-    userTitle.length > 24 ? userTitle.substring(0, 22) + "..." : userTitle;
-  ctx.fillText(displayTitle, 540, 240);
-
-  // Separatore
-  ctx.strokeStyle = cardBorder;
-  ctx.lineWidth = 2;
-  ctx.beginPath();
-  ctx.moveTo(180, 290);
-  ctx.lineTo(900, 290);
-  ctx.stroke();
-
-  // CARD DISTANZA
-  const distMeters = activity.distance || 0;
-  const distanceKm = (
-    distMeters > 100 ? distMeters / 1000 : distMeters
-  ).toFixed(2);
-
-  drawCard(ctx, 120, 340, 840, 360, cardBg, accentColor);
-
-  ctx.fillStyle = textMutedColor;
-  ctx.font = "600 30pt Inter, sans-serif";
-  ctx.fillText(labels.distance, 540, 415);
-
-  ctx.fillStyle = textColor;
-  ctx.font = "bold 115pt Inter, sans-serif";
-  ctx.fillText(distanceKm, 540, 580);
-
-  ctx.fillStyle = accentColor;
-  ctx.font = "bold 40pt Inter, sans-serif";
-  ctx.fillText("KM", 540, 650);
-
-  // STATISTICHE SECONDARIE
-  const movingTime =
-    activity.moving_time || activity.duration || activity.elapsed_time || 0;
-  const timeStr = formatDuration(movingTime);
-
-  let rawSpeed = activity.average_speed || 0;
-  if (rawSpeed > 0 && rawSpeed < 20) rawSpeed = rawSpeed * 3.6;
-  const speedStr = rawSpeed.toFixed(1);
-
-  const avgWatts = activity.average_watts;
-  const hasPower = Boolean(avgWatts && avgWatts > 0);
-
-  if (hasPower) {
-    drawStatCard(
-      ctx,
-      120,
-      740,
-      840,
-      210,
-      labels.time,
-      timeStr,
-      cardBg,
-      cardBorder,
-      textMutedColor,
-      textColor,
-    );
-    drawStatCard(
-      ctx,
-      120,
-      990,
-      840,
-      210,
-      labels.avgSpeed,
-      `${speedStr} km/h`,
-      cardBg,
-      cardBorder,
-      textMutedColor,
-      textColor,
-    );
-    drawStatCard(
-      ctx,
-      120,
-      1240,
-      840,
-      210,
-      labels.avgPower,
-      `${Math.round(avgWatts)} W`,
-      cardBg,
-      cardBorder,
-      textMutedColor,
-      textColor,
-    );
-  } else {
-    drawStatCard(
-      ctx,
-      120,
-      780,
-      840,
-      260,
-      labels.time,
-      timeStr,
-      cardBg,
-      cardBorder,
-      textMutedColor,
-      textColor,
-    );
-    drawStatCard(
-      ctx,
-      120,
-      1080,
-      840,
-      260,
-      labels.avgSpeed,
-      `${speedStr} km/h`,
-      cardBg,
-      cardBorder,
-      textMutedColor,
-      textColor,
-    );
+  if (!route.length) {
+    // Decorative speed lines for indoor rides and private routes.
+    c.lineWidth = 3;
+    for (let i = 0; i < 24; i++) {
+      c.beginPath();
+      c.moveTo(0, 670 + i * 36);
+      c.bezierCurveTo(470, 450 + i * 52, 620, 1530 - i * 39, 1080, 1290 - i * 36);
+      c.strokeStyle = "rgba(74,222,128,0.22)";
+      c.stroke();
+    }
   }
 
-  // FOOTER
-  ctx.fillStyle = textMutedColor;
-  ctx.font = "500 28pt Inter, sans-serif";
-  ctx.fillText("best-ride.vercel.app", 540, 1800);
-
-  downloadCanvas(canvas, `${userTitle}-social.png`);
-}
-
-function drawCard(
-  ctx: CanvasRenderingContext2D,
-  x: number,
-  y: number,
-  w: number,
-  h: number,
-  bg: string,
-  border: string,
-) {
-  ctx.save();
-  ctx.fillStyle = bg;
-  ctx.strokeStyle = border;
-  ctx.lineWidth = 3;
-
-  ctx.beginPath();
-  const r = 24;
-  ctx.moveTo(x + r, y);
-  ctx.lineTo(x + w - r, y);
-  ctx.quadraticCurveTo(x + w, y, x + w, y + r);
-  ctx.lineTo(x + w, y + h - r);
-  ctx.quadraticCurveTo(x + w, y, x + w - r, y + h);
-  ctx.lineTo(x + r, y + h);
-  ctx.quadraticCurveTo(x, y + h, x, y + h - r);
-  ctx.lineTo(x, y + r);
-  ctx.quadraticCurveTo(x, y, x + r, y);
-  ctx.closePath();
-
-  ctx.fill();
-  ctx.stroke();
-  ctx.restore();
-}
-
-function drawStatCard(
-  ctx: CanvasRenderingContext2D,
-  x: number,
-  y: number,
-  w: number,
-  h: number,
-  label: string,
-  value: string,
-  bg: string,
-  border: string,
-  labelColor: string,
-  valueColor: string,
-) {
-  drawCard(ctx, x, y, w, h, bg, border);
-
-  ctx.textAlign = "center";
-  ctx.fillStyle = labelColor;
-  ctx.font = "600 26pt Inter, sans-serif";
-  ctx.fillText(label, x + w / 2, y + 60);
-
-  ctx.fillStyle = valueColor;
-  ctx.font = "bold 52pt Inter, sans-serif";
-  ctx.fillText(value, x + w / 2, y + h - 45);
-}
-
-export async function generateCoachImage() {
-  const pageElement =
-    document.querySelector(".activity-info-page") || document.body;
-  const canvas = await html2canvas(pageElement as HTMLElement, {
-    scale: 2,
-    useCORS: true,
-    logging: false,
-    ignoreElements: (el) => el.hasAttribute("data-export-ignore"),
+  stats.forEach(({ label, value, unit }, i) => {
+    const wide = i === stats.length - 1 && i % 2 === 0;
+    const x = wide ? 540 : 300 + 480 * (i % 2);
+    const y = bottom + height * (Math.floor(i / 2) + 0.5);
+    const w = wide ? 940 : 460;
+    c.beginPath();
+    c.roundRect(x - w / 2, y - height / 2 + 10, w, height - 20, 32);
+    c.fillStyle = "#0d2019ed";
+    c.fill();
+    c.strokeStyle = "#29513d";
+    c.lineWidth = 2;
+    c.stroke();
+    c.font = "600 30px system-ui";
+    c.fillStyle = green;
+    c.fillText(label.toUpperCase(), x, y - 30, w - 48);
+    c.font = "800 77px system-ui";
+    c.fillStyle = "white";
+    c.fillText(value + (unit ? " " + unit : ""), x, y + 58, w - 52);
   });
-  downloadCanvas(canvas, "coach-report.png");
+  c.fillStyle = green;
+  c.font = "bold 28px monospace";
+  c.fillText("B E S T   /   R I D E", 540, 1820);
+  return canvasBlob(canvas);
 }
 
-export async function generateCoachPdf(filename: string = "coach-report") {
-  const { jsPDF } = await import("jspdf");
-  const pageElement = (document.querySelector(".activity-info-page") ||
-    document.body) as HTMLElement;
-
-  const canvas = await html2canvas(pageElement, {
-    scale: 2,
-    useCORS: true,
-    logging: false,
-    ignoreElements: (el) => el.hasAttribute("data-export-ignore"),
-  });
-
-  const imgData = canvas.toDataURL("image/jpeg", 0.95);
-  const pdf = new jsPDF("p", "mm", "a4");
-  const pdfWidth = pdf.internal.pageSize.getWidth();
-  const pdfHeight = pdf.internal.pageSize.getHeight();
-
-  const imgWidth = pdfWidth;
-  const imgHeight = (canvas.height * pdfWidth) / canvas.width;
-
-  let heightLeft = imgHeight;
-  let position = 0;
-
-  pdf.addImage(imgData, "JPEG", 0, position, imgWidth, imgHeight);
-  heightLeft -= pdfHeight;
-
-  while (heightLeft > 0) {
-    position = heightLeft - imgHeight;
-    pdf.addPage();
-    pdf.addImage(imgData, "JPEG", 0, position, imgWidth, imgHeight);
-    heightLeft -= pdfHeight;
-  }
-
-  pdf.save(`${filename}.pdf`);
+function canvasBlob(canvas: HTMLCanvasElement): Promise<Blob> {
+  return new Promise((resolve, reject) =>
+    canvas.toBlob(blob => blob ? resolve(blob) : reject(new Error("PNG encoding failed"))));
 }
 
-function downloadCanvas(canvas: HTMLCanvasElement, fileName: string) {
+export function downloadImage(blob: Blob, name: string) {
   const link = document.createElement("a");
-  link.download = fileName;
-  link.href = canvas.toDataURL("image/png");
+  link.download = name;
+  link.href = URL.createObjectURL(blob);
   link.click();
+  setTimeout(() => URL.revokeObjectURL(link.href), 60000);
+}
+
+export async function exportCoach(layout: HTMLElement, title: string, format: "pdf" | "png") {
+  const { default: capture } = await import("html2canvas");
+  const name = title.replace(/[^\p{L}\p{N} _-]/gu, "").trim() || "Best-Ride";
+  const width = 1120;
+  let sections: number[] = [];
+  let breaks: number[] = [];
+  await document.fonts.ready;
+  const options: NonNullable<Parameters<typeof capture>[1]> = {
+    scale: 2,
+    windowWidth: 1280,
+    logging: false,
+    ignoreElements: el => el.hasAttribute("data-export-ignore"),
+    onclone(doc, root) {
+      const css = doc.createElement("style");
+      css.textContent = `
+        .activity-info-page { width: ${width}px!important; max-width: none!important;
+          background: white; color:#087447; --bg:white; --surface:#f3f9f5; --text:#004e22;
+          --text-muted:#415649; --border:#d7e6dd; --accent-strong:#087447 }
+        .activity-info-page * { transition:none!important; animation:none!important }
+        .activity-layout { grid-template-areas:"general other" "ai ai" "records records"
+          "curve curve" "zones zones" "laps laps"!important }
+        .slot-ai:not(:has(.report)), .activity-layout > div:empty {display:none!important}
+        .table-scroll,.labels-scroll,.panel-body {max-height:none!important; overflow:visible!important}
+        .page-title {overflow-wrap:anywhere}
+      `;
+      doc.head.append(css);
+      root.querySelector(".page-title")?.insertAdjacentText("beforebegin", "BEST RIDE");
+      const box = root.getBoundingClientRect();
+      // Keep within mobile canvas limits even with long lap lists.
+      options.scale = Math.min(2, 16000 / box.height, Math.sqrt(15000000 / (width * box.height)));
+      function positions(selector: string) {
+        return Array.from(root.querySelectorAll(selector), el =>
+          Math.floor((el.getBoundingClientRect().top - box.top) * options.scale!))
+          .filter(y => y > 0).sort((a, b) => a - b);
+      }
+      sections = positions(".panel");
+      breaks = positions("tr,.record-item,.report section,.report li,.report p,.zone-bar-row,.panel");
+    },
+  };
+  const canvas = await capture(layout.parentElement!, options);
+  if (format === "png") return downloadImage(await canvasBlob(canvas), name + ".png");
+
+  const { jsPDF } = await import("jspdf");
+  const pdf = new jsPDF("p", "mm", "a4");
+  const capacity = Math.floor(canvas.width * 277 / 190);
+  for (let start = 0; start < canvas.height;) {
+    const limit = start + capacity;
+    const end = limit >= canvas.height ? canvas.height :
+      sections.filter(y => y > start + capacity * 0.65 && y <= limit).at(-1) ??
+      breaks.filter(y => y > start + capacity * 0.4 && y <= limit).at(-1) ?? limit;
+    const slice = document.createElement("canvas");
+    slice.width = canvas.width;
+    slice.height = end - start;
+    slice.getContext("2d")!.drawImage(canvas, 0, -start);
+    if (start) pdf.addPage();
+    pdf.addImage(slice.toDataURL("image/jpeg", 0.94), "JPEG", 10, 10, 190, 190 * slice.height / slice.width);
+    start = end;
+  }
+  pdf.save(name + ".pdf");
 }

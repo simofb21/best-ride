@@ -1,11 +1,7 @@
 <template>
   <div class="activity-info-page">
-    <h1 class="page-title">
-      {{
-        data?.activity?.title || data?.activity?.name || $t("activity.title")
-      }}
-    </h1>
-    <p class="eyebrow">{{ $t("activity.eyebrow") }}</p>
+    <h1 class="page-title">{{ activityTitle }}</h1>
+    <p class="eyebrow" data-export-ignore>{{ $t("activity.eyebrow") }}</p>
 
     <div v-if="loading" class="state-message">{{ $t("common.loading") }}</div>
     <div v-else-if="loadError" class="empty-state">
@@ -20,8 +16,7 @@
         v-if="data"
         :activity-data="{
           activity: data.activity,
-          training_load: data.training_load,
-          power_records: data.power_records,
+          title: activityTitle,
           gpsTrack: data.gpsTrack,
         }"
         :page-element="pageRef"
@@ -85,6 +80,8 @@ useHead(() => ({ title: `${t("activity.title")} - Best Ride` }));
 const pageRef = ref<HTMLElement | null>(null);
 
 const data = ref<any>(null);
+const activityTitle = computed(() => data.value?.activity_meta?.name ||
+  data.value?.activity?.title || data.value?.activity?.name || t("activity.title"));
 const loading = ref(true);
 const loadError = ref("");
 
@@ -161,7 +158,7 @@ const otherStats = computed(() => {
     },
     {
       label: t("activity.stats.avgTemperature"),
-      value: a.average_temperature != null ?? "—",
+      value: a.average_temperature ?? "—",
       unit: a.average_temperature != null ? "°C" : "",
     },
     { label: t("activity.stats.stress"), value: trainingLoad?.tss ?? "—" },
@@ -224,6 +221,7 @@ function formatDuration(totalSeconds: number): string {
   display: grid;
   grid-template-columns: 1fr 1fr;
   grid-template-areas:
+    "share share"
     "general other"
     "ai ai"
     "records records"
@@ -263,6 +261,7 @@ function formatDuration(totalSeconds: number): string {
   .activity-layout {
     grid-template-columns: 1fr;
     grid-template-areas:
+      "share"
       "general"
       "other"
       "ai"

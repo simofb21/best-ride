@@ -1,4 +1,19 @@
 {
+  "sharing": {
+    "social": "Share on social",
+    "coach": "Coach report",
+    "png": "Download PNG image",
+    "pdf": "Download PDF report",
+    "choose": "What would you like to share?",
+    "name": "Activity name",
+    "gps": "GPS route",
+    "empty": "Select at least one item",
+    "send": "Share",
+    "close": "Close",
+    "error": "Export failed. Try again.",
+    "preview": "Story preview",
+    "unavailable": "Unavailable"
+  },
   "navbar": {
     "tutorial": "Tutorial",
     "playGame": "Play Game",
