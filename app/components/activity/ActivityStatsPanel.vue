@@ -22,9 +22,6 @@ defineProps<{
 }>();
 
 const formatValue = (stat: { label: string; value: string | number }) => {
-  if (["average_speed", "max_speed"].includes(stat.label)) {
-    return Number(stat.value).toFixed(2);
-  }
   return stat.value;
 };
 </script>
@@ -32,10 +29,11 @@ const formatValue = (stat: { label: string; value: string | number }) => {
 <style scoped>
 .stats-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(140px, 100%), 1fr));
   gap: 16px;
 }
 .stat-item {
+  overflow-wrap: anywhere;
   display: flex;
   flex-direction: column;
   gap: 4px;

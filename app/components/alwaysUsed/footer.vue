@@ -40,8 +40,8 @@
           {{ $t("footer.customRecords") }}
         </NuxtLink>
 
-        <NuxtLink to="/game" class="footer-link">
-          {{ $t("footer.playGame") }}
+        <NuxtLink href="https://gamefb-bike-ten.vercel.app" target="_blank" rel="noopener noreferrer" class="footer-link">
+          {{ $t("footer.externalBike") }}
         </NuxtLink>
       </div>
 
@@ -172,15 +172,6 @@
       <v-icon icon="mdi-account-outline" size="22" />
       <span>{{ $t("footer.profile") }}</span>
     </NuxtLink>
-
-    <NuxtLink
-      to="/game"
-      class="tab-item"
-      :class="{ active: isActive('/game') }"
-    >
-      <v-icon icon="mdi-nintendo-game-boy" size="22" />
-      <span>{{ $t("footer.game") }}</span>
-    </NuxtLink>
   </nav>
 </template>
 
@@ -285,6 +276,7 @@ watchEffect(async () => {
 }
 
 .footer-bottom {
+  flex-wrap: wrap;
   border-top: 1px solid var(--border);
   padding: 16px 0;
   max-width: 1400px;
@@ -332,7 +324,10 @@ watchEffect(async () => {
     text-decoration: none;
     color: var(--text-muted);
     font-size: 10px;
-    padding: 4px 8px;
+    padding: 4px 2px;
+    min-width: 0;
+    text-align: center;
+    overflow-wrap: anywhere;
     border-radius: 8px;
     flex: 1;
   }

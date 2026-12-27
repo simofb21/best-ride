@@ -25,7 +25,7 @@ function bestAverageHr(points: Point[], windowSeconds: number): number {
   for (let end = 0; end < points.length; end++) {
     sum += points[end]!.hr;
 
-    while (points[end]!.t - points[start]!.t > windowSeconds) {
+    while (points[end]!.t - points[start]!.t >= windowSeconds) {
       sum -= points[start]!.hr;
       start++;
     }

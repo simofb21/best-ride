@@ -126,6 +126,7 @@ export default defineEventHandler(async (event) => {
     throwRetryLimit(event, retryInSeconds);
   }
 
+  const startedAt = new Date();
   const claim = await prisma.lastActivity.updateMany({
     where: {
       id: lastActivity.id,
@@ -155,7 +156,7 @@ export default defineEventHandler(async (event) => {
     },
     data: {
       aiAnalysisStatus: "generating",
-      aiAnalysisStartedAt: new Date(),
+      aiAnalysisStartedAt: startedAt,
       aiAnalysisAttemptCount: { increment: 1 },
     },
   });
@@ -176,6 +177,7 @@ export default defineEventHandler(async (event) => {
         sourceId: lastActivity.sourceId,
         uploadedAt: lastActivity.uploadedAt,
         aiAnalysisStatus: "generating",
+        aiAnalysisStartedAt: startedAt,
       },
       data: {
         aiAnalysis: report,
@@ -208,6 +210,7 @@ export default defineEventHandler(async (event) => {
         sourceId: lastActivity.sourceId,
         uploadedAt: lastActivity.uploadedAt,
         aiAnalysisStatus: "generating",
+        aiAnalysisStartedAt: startedAt,
       },
       data: {
         aiAnalysisStatus: "failed",

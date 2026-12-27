@@ -1,7 +1,7 @@
 {
   "navbar": {
     "tutorial": "Tutorial",
-    "playGame": "Play Game",
+    "externalBike": "FB Bike ↗",
     "upload": "Upload",
     "activity": "Activity",
     "records": "Records",
@@ -22,7 +22,7 @@
     "latestRide": "Latest Ride",
     "myRecords": "My Records",
     "customRecords": "Custom Records",
-    "playGame": "Play Game",
+    "externalBike": "FB Bike ↗",
 
     "account": "Account",
     "profile": "Profile",
@@ -36,8 +36,7 @@
     "upload": "Upload",
     "latest": "Latest",
     "records": "Records",
-    "custom": "Custom",
-    "game": "Game"
+    "custom": "Custom"
   },
   "site-info": {
     "about": "Best Ride analyzes your cycling activities directly from your .fit files — no manual data entry. Upload a ride and get an instant, detailed breakdown of your performance.",
@@ -85,11 +84,11 @@
       "uploadActivity": "Upload new activity",
       "latestRide": "Latest ride",
       "myRecords": "My records",
-      "customRecords": "Custom records",
-      "playGame": "Play Game"
+      "customRecords": "Custom records"
     }
   },
   "upload": {
+    "brytonHint": "Summaries received via Terra. Select a ride to confirm exertion. For maps, laps and power, upload the original FIT before saving.",
     "title": "Activity Analysis",
     "eyebrow": "Upload a .fit file or the .zip file that contains the .fit file",
 
@@ -263,9 +262,7 @@
     "invalidGpsData": "The activity GPS data is invalid.",
     "logoutSuccess": "You have been logged out successfully.",
     "logoutFailed": "You could not be logged out.",
-    "languageChangeFailed": "The language could not be changed.",
-    "highScoreSaved": "New game record saved!",
-    "highScoreSaveFailed": "You set a new record, but it could not be saved on this device."
+    "languageChangeFailed": "The language could not be changed."
   },
   "home": { "tagline": "Track your power. Chase your records.", "aboutUs": "About us" },
   "login": { "title": "Welcome to Best Ride", "subtitle": "Sign in to track your rides and records", "google": "Continue with Google", "error": "Something went wrong signing in with Google. Please try again." },
@@ -291,7 +288,7 @@
   },
   "activity": {
     "title": "Latest Activity", "eyebrow": "View the details of your most recent activity, including stats, records and more. Upload a new activity to see it here.", "upload": "Upload an activity", "notFound": "No activity found yet. Upload one to get started.", "otherInfo": "Other Info",
-    "stats": { "avgSpeed": "Avg Speed", "distance": "Distance", "duration": "Duration", "elevationGain": "Elevation Gain", "avgHeartRate": "Avg Heart Rate", "avgPower": "Avg Power", "normalizedPower": "Normalized Power", "maxSpeed": "Max Speed", "maxCadence": "Max Cadence", "maxHeartRate": "Max Heart Rate", "avgTemperature": "Avg Temperature", "stress": "Training stress", "fatigue": "Fatigue/FTP", "energy": "Energy", "calories": "Calories" }
+    "stats": { "avgSpeed": "Avg Speed", "distance": "Distance", "duration": "Duration", "elevationGain": "Elevation Gain", "avgHeartRate": "Avg Heart Rate", "avgPower": "Avg Power", "normalizedPower": "Normalized Power", "maxSpeed": "Max Speed", "maxCadence": "Max Cadence", "maxHeartRate": "Max Heart Rate", "avgTemperature": "Avg Temperature", "stress": "Training stress", "fatigue": "Intensity factor", "energy": "Energy", "calories": "Calories" }
   },
   "aiAnalysis": {
     "title": "AI analysis",
@@ -323,6 +320,7 @@
       "unknown": "Unclassified"
     },
     "loadLevels": {
+      "unknown": "Load unavailable",
       "low": "Low load",
       "moderate": "Moderate load",
       "high": "High load",
@@ -331,7 +329,6 @@
   },
   "records": { "title": "My Records", "eyebrow": "Fill in your records manually, or let them be set automatically when you upload an activity.", "newPerformance": "New performance — {metric}", "deleteTitle": "Delete this record?", "categories": { "power": "Power", "heartRate": "Heart Rate", "other": "Other" } },
   "customRecords": { "title": "Custom Records", "eyebrow": "Create your own records and track up to 3 best performances for each.", "newRecord": "New custom record", "newPerformance": "New performance", "namePlaceholder": "e.g. Stelvio Climb", "customUnit": "Custom unit (max 20 characters)", "unitPlaceholder": "e.g. points, reps", "lowerIsBetter": "Lower value is better (e.g. race times)", "deletePerformance": "Delete this performance?", "deleteRecordText": "All performances for this record will be permanently deleted." },
-  "game": { "customize": "Customize Rider", "jerseyColor": "Jersey Color", "bikeColor": "Bike Frame Color", "helmetColor": "Helmet Color", "start": "START RACE", "boost": "+30% BOOST", "draining": "DRAINING", "slow": "SLOW", "pause": "Pause Game", "swipe": "Swipe", "jump": "Jump", "pauseHint": "'P' to Pause", "paused": "GAME PAUSED", "resume": "Resume", "restart": "Restart Race", "editRider": "Edit Rider", "crash": "CRASH!", "outOfEnergy": "OUT OF ENERGY!", "speedDropped": "Speed dropped to 0 km/h!", "distanceCovered": "Distance covered", "meters": "meters", "topSpeed": "Top Speed", "tryAgain": "Try Again" },
   "activityComponents": { "laps": { "title": "Laps", "none": "No laps recorded", "time": "Time", "avgCadence": "Avg Cadence" }, "routeMap": "Route Map", "noGps": "No GPS data in this activity", "powerCurve": "Best average power by duration" },
   "deleteAccount": { "dangerZone": "Danger Zone", "warning": "Deleting your account is permanent. All your activities, records and custom records will be lost forever.", "button": "Delete my account", "title": "Delete your account permanently?", "text": "This will permanently delete your account, all your activity data, personal records and custom records.", "typeDelete": "Type", "deleting": "Deleting...", "permanently": "Delete permanently" },
   "profileComponents": { "yourFtp": "Your FTP is", "threshold": "Threshold", "loadingPowerProfile": "Loading power profile...", "noData": "No data yet" },

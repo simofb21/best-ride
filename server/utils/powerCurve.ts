@@ -74,18 +74,18 @@ function bestAveragePower(points: Point[], windowSeconds: number): number {
   // Scorro tutti i punti
   for (let end = 0; end < points.length; end++) {
     // Aggiungo la potenza del punto corrente
-    sum = sum + points[end].p;
+    sum = sum + points[end]!.p;
 
     // Se la finestra è troppo lunga
-    while (points[end].t - points[start].t > windowSeconds) {
+    while (points[end]!.t - points[start]!.t >= windowSeconds) {
       // Tolgo il primo valore dalla somma
-      sum = sum - points[start].p;
+      sum = sum - points[start]!.p;
       // Sposto l'inizio della finestra
       start++;
     }
 
     // Calcolo la durata della finestra
-    let durata = points[end].t - points[start].t;
+    let durata = points[end]!.t - points[start]!.t;
 
     // Controllo che la finestra abbia raggiunto
     // la durata richiesta
@@ -112,44 +112,14 @@ export function computePowerCurve(records: any[]) {
   // Estraggo solo timestamp e potenza validi
   let points = extractValidPowerPoints(records);
 
-  // Oggetti che conterranno i risultati
-  let shortIntervals: any = {};
-  let middleIntervals: any = {};
-  let longIntervals: any = {};
+  const averages = (windows: Record<string, number>) =>
+    Object.fromEntries(Object.entries(windows).map(([key, seconds]) =>
+      [key, bestAveragePower(points, seconds)],
+    ));
 
-  // Calcolo tutte le finestre brevi
-  for (let key in POWER_WINDOWS.short) {
-    // Durata della finestra
-    let secondi = POWER_WINDOWS.short[key];
-
-    // Calcolo la miglior media per quella durata
-    shortIntervals[key] = bestAveragePower(points, secondi);
-  }
-
-  // Calcolo tutte le finestre medie
-  for (let key in POWER_WINDOWS.middle) {
-    let secondi = POWER_WINDOWS.middle[key];
-
-    middleIntervals[key] = bestAveragePower(points, secondi);
-  }
-
-  // Calcolo tutte le finestre lunghe
-  for (let key in POWER_WINDOWS.long) {
-    let secondi = POWER_WINDOWS.long[key];
-
-    longIntervals[key] = bestAveragePower(points, secondi);
-  }
-
-  // Restituisco tutti i risultati
   return [
-    {
-      short_intervals: shortIntervals,
-    },
-    {
-      middle_intervals: middleIntervals,
-    },
-    {
-      long_intervals: longIntervals,
-    },
-  ];
+    { short_intervals: averages(POWER_WINDOWS.short) },
+    { middle_intervals: averages(POWER_WINDOWS.middle) },
+    { long_intervals: averages(POWER_WINDOWS.long) },
+  ] as const;
 }

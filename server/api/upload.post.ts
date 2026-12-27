@@ -35,6 +35,17 @@ export default defineEventHandler(async (event) => {
   const formData = await readMultipartFormData(event);
   const fitFile = formData?.find((item) => item.name === "file");
 
+  const brytonId = formData?.find(item => item.name === "brytonId")?.data.toString();
+  if (brytonId && !fitFile) {
+    if (userId !== Number(process.env.BEST_RIDE_BRYTON_USER_ID) || !/^[a-f0-9]{64}$/.test(brytonId))
+      throw createError({ statusCode: 404 });
+    const ride = await prisma.brytonRide.findUnique({
+      where: { userId_sourceId: { userId, sourceId: brytonId } },
+    });
+    if (!ride) throw createError({ statusCode: 404 });
+    return analyzeRide(userId, brytonId, "Bryton Active", { sessions: [ride.session] }, true);
+  }
+
   if (!fitFile) {
     throw createError({ statusCode: 400, message: "No file received" });
   }
@@ -104,7 +115,7 @@ export default defineEventHandler(async (event) => {
   const sourceId = createHash("sha256").update(fitBuffer).digest("hex");
 
   // Da questo punto in poi usa fitBuffer invece di fitFile.data
-  const data = await parseFitFile(fitBuffer as any).catch((err: any) => {
+  const data = await parseFitFile(fitBuffer).catch((err: any) => {
     console.error("FIT parsing error:", err);
     throw createError({
       statusCode: 400,
@@ -112,6 +123,10 @@ export default defineEventHandler(async (event) => {
     });
   });
 
+  return analyzeRide(userId, sourceId, fitFile.filename?.trim() || "activity.fit", data);
+});
+
+async function analyzeRide(userId: number, sourceId: string, filenameForStorage: string, data: any, bryton = false) {
   const records = data.records || [];
   const session_ = data.sessions?.[0];
 
@@ -162,23 +177,9 @@ export default defineEventHandler(async (event) => {
   const longIntervals = power_records[2]!.long_intervals;
 
   const candidateValues: Record<string, number> = {
-    peak_power: shortIntervals.peak_power,
-    "3s_power": shortIntervals["3s_power"],
-    "5s_power": shortIntervals["5s_power"],
-    "10s_power": shortIntervals["10s_power"],
-    "20s_power": shortIntervals["20s_power"],
-    "30s_power": shortIntervals["30s_power"],
-    "1min_power": shortIntervals["1min_power"],
-    "2min_power": shortIntervals["2min_power"],
-    "3min_power": shortIntervals["3min_power"],
-    "5min_power": middleIntervals["5min_power"],
-    "8min_power": middleIntervals["8min_power"],
-    "10min_power": middleIntervals["10min_power"],
-    "12min_power": middleIntervals["12min_power"],
-    "15min_power": longIntervals["15min_power"],
-    "20min_power": longIntervals["20min_power"],
-    "30min_power": longIntervals["30min_power"],
-    "60min_power": longIntervals["60min_power"],
+    ...shortIntervals,
+    ...middleIntervals,
+    ...longIntervals,
     distance: Number(activity.distance.toFixed(2)),
     elevation_gain: Math.round(activity.elevation_gain),
     duration: activity.duration,
@@ -247,8 +248,8 @@ export default defineEventHandler(async (event) => {
     ...activity,
     normalized_power: normalizedPower,
   };
-  const filenameForStorage = fitFile.filename?.trim() || "activity.fit";
   const lastActivityData = {
+    ...(bryton ? { importSource: "bryton" } : {}),
     activity: activityWithNormalizedPower,
     power_records,
     training_load,
@@ -309,4 +310,4 @@ export default defineEventHandler(async (event) => {
     heartRateZoneTime,
     filename: filenameForStorage,
   };
-});
+}

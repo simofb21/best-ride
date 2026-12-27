@@ -1,7 +1,7 @@
 {
   "navbar": {
     "tutorial": "Tutorial",
-    "playGame": "Gioca",
+    "externalBike": "FB Bike ↗",
     "upload": "Carica",
     "activity": "Ultima attività",
     "records": "Record",
@@ -21,7 +21,7 @@
     "latestRide": "Ultima Pedalata",
     "myRecords": "I Miei Record",
     "customRecords": "Record Personalizzati",
-    "playGame": "Gioca",
+    "externalBike": "FB Bike ↗",
 
     "account": "Account",
     "profile": "Profilo",
@@ -35,11 +35,10 @@
     "upload": "Carica attività",
     "latest": "Ultima attività",
     "records": "Record",
-    "custom": "SoloTuoi",
-    "game": "Gioco"
+    "custom": "SoloTuoi"
   },
   "site-info": {
-    "about": "Best Ride analizza le tue attività ciclistiche direttamente dai tuoi file .fit — nessuna inserimento manuale di dati. Carica una pedalata e ottieni un'analisi immediata e dettagliata delle tue performance.",
+    "about": "Best Ride analizza le tue attività ciclistiche direttamente dai tuoi file .fit — nessun inserimento manuale di dati. Carica una pedalata e ottieni un'analisi immediata e dettagliata delle tue performance.",
 
     "steps": {
       "upload": {
@@ -85,13 +84,13 @@
       "uploadActivity": "Carica Attività",
       "latestRide": "Ultima pedalata",
       "myRecords": "I miei record",
-      "customRecords": "Record personalizzati",
-      "playGame": "Gioca"
+      "customRecords": "Record personalizzati"
     }
   },
   "upload": {
+    "brytonHint": "Riepiloghi ricevuti tramite Terra. Seleziona un’uscita per confermare lo sforzo. Per mappa, giri e potenza usa il FIT originale prima del salvataggio.",
     "title": "Analisi dei dati",
-    "eyebrow": "Carica un file .fit o un file .zip contente il file .fit",
+    "eyebrow": "Carica un file .fit o un file .zip contenente il file .fit",
 
     "dropzone": {
       "dropFile": "Trascina il file. Oppure clicca per cercarlo nel tuo computer."
@@ -279,9 +278,7 @@
     "invalidGpsData": "I dati GPS dell'attività non sono validi.",
     "logoutSuccess": "Logout effettuato correttamente.",
     "logoutFailed": "Non è stato possibile effettuare il logout.",
-    "languageChangeFailed": "Non è stato possibile cambiare la lingua.",
-    "highScoreSaved": "Nuovo record nel gioco salvato!",
-    "highScoreSaveFailed": "Nuovo record raggiunto, ma non è stato possibile salvarlo su questo dispositivo."
+    "languageChangeFailed": "Non è stato possibile cambiare la lingua."
   },
   "home": {
     "tagline": "Tieni traccia della tua potenza. Insegui i tuoi record.",
@@ -357,7 +354,7 @@
       "maxHeartRate": "Frequenza cardiaca massima",
       "avgTemperature": "Temperatura media",
       "stress": "Stress allenamento",
-      "fatigue": "Fatica/FTP",
+      "fatigue": "Fattore di intensità",
       "energy": "Energia",
       "calories": "Calorie"
     }
@@ -392,6 +389,7 @@
       "unknown": "Non classificato"
     },
     "loadLevels": {
+      "unknown": "Carico non stimabile",
       "low": "Carico basso",
       "moderate": "Carico moderato",
       "high": "Carico alto",
@@ -420,31 +418,6 @@
     "lowerIsBetter": "Un valore più basso è migliore (es. tempi di gara)",
     "deletePerformance": "Eliminare questa prestazione?",
     "deleteRecordText": "Tutte le prestazioni di questo record verranno eliminate definitivamente."
-  },
-  "game": {
-    "customize": "Personalizza il ciclista",
-    "jerseyColor": "Colore della maglia",
-    "bikeColor": "Colore del telaio",
-    "helmetColor": "Colore del casco",
-    "start": "INIZIA LA GARA",
-    "boost": "+30% BOOST",
-    "draining": "IN ESAURIMENTO",
-    "slow": "LENTO",
-    "pause": "Metti in pausa",
-    "swipe": "Scorri",
-    "jump": "Salta",
-    "pauseHint": "'P' per la pausa",
-    "paused": "GIOCO IN PAUSA",
-    "resume": "Riprendi",
-    "restart": "Ricomincia la gara",
-    "editRider": "Modifica ciclista",
-    "crash": "CADUTA!",
-    "outOfEnergy": "ENERGIA ESAURITA!",
-    "speedDropped": "La velocità è scesa a 0 km/h!",
-    "distanceCovered": "Distanza percorsa",
-    "meters": "metri",
-    "topSpeed": "Velocità massima",
-    "tryAgain": "Riprova"
   },
   "activityComponents": {
     "laps": {

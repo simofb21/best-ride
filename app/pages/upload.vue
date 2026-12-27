@@ -12,6 +12,15 @@
       </div>
     </header>
 
+    <section v-if="!result && brytonRides?.length" class="bryton-inbox">
+      <h2>Bryton Active</h2>
+      <p>{{ t("upload.brytonHint") }}</p>
+      <button v-for="ride in brytonRides" :key="ride.sourceId" type="button"
+        :disabled="loading" @click="uploadFile(ride.sourceId)">
+        {{ new Date(ride.activityDate).toLocaleString(locale) }} · {{ ride.km }} km →
+      </button>
+    </section>
+
     <!-- Dropzone / Input File -->
     <div
       v-if="!result"
@@ -61,7 +70,7 @@
       <button
         class="analyze-btn"
         :disabled="loading"
-        @click.stop="uploadFile"
+        @click.stop="uploadFile()"
       >
         <span v-if="loading" class="spinner" />
 
@@ -335,8 +344,11 @@ function resetUpload() {
   }
 }
 
-async function uploadFile() {
-  if (!selectedFile.value) {
+const { data: brytonRides } = await useFetch("/api/bryton", { server: false });
+
+async function uploadFile(brytonId?: string) {
+  if (loading.value) return;
+  if (!brytonId && !selectedFile.value) {
     appToast.warning(t("notifications.selectActivityFile"), {
       toastId: "upload-file-required",
     });
@@ -347,7 +359,8 @@ async function uploadFile() {
   error.value = "";
 
   const formData = new FormData();
-  formData.append("file", selectedFile.value);
+  if (brytonId) formData.append("brytonId", brytonId);
+  else if (selectedFile.value) formData.append("file", selectedFile.value);
 
   try {
     const uploadResult = await $fetch<any>("/api/upload", {
@@ -724,5 +737,18 @@ async function confirmSaveActivity() {
     flex: 1;
     justify-content: center;
   }
+}
+
+.bryton-inbox {
+  display: grid;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+.bryton-inbox button {
+  text-align: left;
+  padding: 12px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  color: var(--accent-strong);
 }
 </style>

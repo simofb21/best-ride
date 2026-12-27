@@ -142,6 +142,32 @@ Per le credenziali Google OAuth, aggiungi questi URI di redirect autorizzati nel
 - `http://localhost:3000/auth/google` (sviluppo)
 - `https://tuodominio.vercel.app/auth/google` (produzione)
 
+### Bryton Active tramite Terra (opzionale, un account)
+
+La [connessione Bryton di Terra](https://tryterra.co/integrations/brytonsport) richiede un account Terra e l’autorizzazione del ciclista. Verifica disponibilità e costi prima di attivarla.
+
+1. Prova prima in staging con la migrazione additiva `20261227190000_bryton_inbox`. Il webhook è disabilitato senza configurazione.
+2. Abilita Bryton su Terra e collega l’account Bryton Active tramite il widget Terra. Usa una connessione dedicata. Verifica che il titolare del profilo Best Ride abbia autorizzato l’importazione e accettato l’informativa.
+3. Imposta solo sul server `TERRA_SIGNING_SECRET` (segreto di firma webhook), `TERRA_BRYTON_USER_ID` (user_id della connessione Terra) e `BEST_RIDE_BRYTON_USER_ID` (id numerico del corrispondente profilo Best Ride). Controlla l’abbinamento prima di abilitare la consegna.
+4. Configura su Terra una destinazione webhook HTTPS con percorso `/api/bryton/webhook`, eventi Activity in JSON, senza compressione. Sincronizza un’uscita su Bryton Active e verifica la consegna firmata. Il server accetta provider BRYTON o BRYTONSPORT e timestamp di firma entro cinque minuti. Controlla i limiti di dimensione del tuo hosting.
+5. Apri **Carica** dopo la sincronizzazione. Seleziona il riepilogo, indica la fatica percepita e conferma. La conferma aggiorna lo storico e i record. Verifica che un secondo invio della stessa uscita non la duplichi.
+
+La coda conserva i riepiloghi per utente e istante di partenza UTC. Mostra i 30 più recenti. Annullare la revisione lascia il riepilogo in coda. Il salvataggio elimina le voci con identico orario di partenza. Orari diversi fra FIT e Terra possono causare duplicati. Per conservare traccia GPS, giri e campioni di potenza, importa il FIT originale prima di salvare il riepilogo. La cancellazione dell’account elimina anche la relativa coda. Per interrompere la sincronizzazione disconnetti Bryton da Terra e rimuovi le variabili.
+
+### Analisi AI e controlli locali
+
+Configura `GEMINI_API_KEY` e, facoltativamente, `GEMINI_MODEL` sul server. L’analisi parte su richiesta e mantiene i report già memorizzati. Il modello riceve dati sintetici e fatica percepita, senza percorso GPS, nome attività o note libere.
+
+Con Node 24, dopo `npm ci`, questi controlli non applicano migrazioni al database.
+
+```bash
+npx prisma validate
+npx prisma generate
+node --test --test-isolation=none tests/*.test.ts
+npx tsc -p .nuxt/tsconfig.server.json --noEmit
+npx nuxt build
+```
+
 ### Build per produzione
 
 ```bash

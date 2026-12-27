@@ -62,11 +62,6 @@
           <v-icon icon="mdi-star-outline" size="26" />
           <span>{{ $t("dashboard.shortcuts.customRecords") }}</span>
         </NuxtLink>
-
-        <NuxtLink to="/game" class="shortcut-card">
-          <v-icon icon="mdi-nintendo-game-boy" size="26" />
-          <span>{{ $t("dashboard.shortcuts.playGame") }}</span>
-        </NuxtLink>
       </div>
     </template>
   </div>
@@ -183,7 +178,7 @@ const ftpMessage = computed(() => {
 
 .shortcuts {
   display: grid;
-  grid-template-columns: repeat(5, 1fr);
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 16px;
   width: 100%;
   max-width: 900px;

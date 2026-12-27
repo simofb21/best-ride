@@ -83,7 +83,7 @@
         </div>
 
         <section class="next-session">
-          <div class="recovery-time">
+          <div v-if="report.recoveryHours > 0" class="recovery-time">
             <v-icon icon="mdi-timer-sand" size="22" />
             <span>{{ $t("aiAnalysis.recovery") }}</span>
             <strong>
@@ -150,7 +150,7 @@ interface TrainingAnalysisReport {
     | "sprint"
     | "mixed"
     | "unknown";
-  loadLevel: "low" | "moderate" | "high" | "very_high";
+  loadLevel: "low" | "moderate" | "high" | "very_high" | "unknown";
   recoveryHours: number;
   it: LocalizedTrainingReport;
   en: LocalizedTrainingReport;
@@ -250,7 +250,7 @@ function normalizeReport(value: unknown): TrainingAnalysisReport | null {
     "mixed",
     "unknown",
   ];
-  const loadLevels = ["low", "moderate", "high", "very_high"];
+  const loadLevels = ["low", "moderate", "high", "very_high", "unknown"];
 
   if (
     item.schemaVersion !== 1 ||
@@ -480,6 +480,10 @@ function retry() {
   text-transform: uppercase;
 }
 
+.report {
+  overflow-wrap: anywhere;
+}
+
 .report h3 {
   margin: 0;
   color: var(--text);
@@ -507,7 +511,8 @@ function retry() {
   background: var(--bg);
   font-size: 11px;
   font-weight: 800;
-  white-space: nowrap;
+  max-width: 100%;
+  white-space: normal;
 }
 
 .workout-badge,
@@ -602,7 +607,8 @@ function retry() {
   align-items: center;
   flex: 0 0 auto;
   gap: 8px;
-  min-width: 180px;
+  flex-wrap: wrap;
+  max-width: 100%;
   color: var(--accent-strong);
 }
 

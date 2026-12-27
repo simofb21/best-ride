@@ -131,13 +131,13 @@ const generalStats = computed(() => {
     },
     {
       label: t("activity.stats.avgHeartRate"),
-      value: a.average_heartrate,
+      value: a.average_heartrate || "—",
       unit: "bpm",
     },
-    { label: t("activity.stats.avgPower"), value: a.average_watts, unit: "W" },
+    { label: t("activity.stats.avgPower"), value: a.average_watts || "—", unit: "W" },
     {
       label: t("activity.stats.normalizedPower"),
-      value: a.normalized_power,
+      value: a.normalized_power || "—",
       unit: "W",
     },
   ];
@@ -146,37 +146,38 @@ const generalStats = computed(() => {
 const otherStats = computed(() => {
   if (!data.value) return [];
   const a = data.value.activity;
-  const trainingLoad = data.value.training_load;
+  const trainingLoad = a.normalized_power > 0 ? data.value.training_load : null;
   return [
-    { label: t("activity.stats.maxSpeed"), value: a.max_speed, unit: "km/h" },
+    { label: t("activity.stats.maxSpeed"), value: a.max_speed || "—", unit: "km/h" },
     {
       label: t("activity.stats.maxCadence"),
-      value: a.max_cadence ?? a.average_cadence,
+      value: a.max_cadence || "—",
       unit: "rpm",
     },
     {
       label: t("activity.stats.maxHeartRate"),
-      value: a.max_heartrate,
+      value: a.max_heartrate || "—",
       unit: "bpm",
     },
     {
       label: t("activity.stats.avgTemperature"),
-      value: a.average_temperature ?? "—",
-      unit: a.average_temperature ? "°C" : "",
+      value: a.average_temperature != null ?? "—",
+      unit: a.average_temperature != null ? "°C" : "",
     },
     { label: t("activity.stats.stress"), value: trainingLoad?.tss ?? "—" },
     {
       label: t("activity.stats.fatigue"),
       value: trainingLoad?.intensity_factor ?? "—",
     },
-    { label: t("activity.stats.energy"), value: a.kilojoules, unit: "kJ" },
-    { label: t("activity.stats.calories"), value: a.kcalories, unit: "kcal" },
+    { label: t("activity.stats.energy"), value: a.kilojoules || "—", unit: "kJ" },
+    { label: t("activity.stats.calories"), value: a.kcalories || "—", unit: "kcal" },
   ];
 });
 
 function formatDuration(totalSeconds: number): string {
-  const h = Math.floor(totalSeconds / 3600);
-  const m = Math.round((totalSeconds % 3600) / 60);
+  const minutes = Math.round(totalSeconds / 60);
+  const h = Math.floor(minutes / 60);
+  const m = minutes % 60;
   return h > 0 ? `${h}h ${m}min` : `${m}min`;
 }
 </script>

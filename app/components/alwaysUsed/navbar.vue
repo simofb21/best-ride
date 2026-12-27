@@ -10,7 +10,7 @@
     <v-spacer />
 
     <!-- NAV DESKTOP -->
-    <div class="d-none d-md-flex align-center">
+    <div class="d-none d-lg-flex align-center">
       <v-btn
         to="/tutorial"
         variant="text"
@@ -18,15 +18,6 @@
         prepend-icon="mdi-cast-education"
       >
         {{ $t("navbar.tutorial") }}
-      </v-btn>
-
-      <v-btn
-        to="/game"
-        variant="text"
-        class="nav-link"
-        prepend-icon="mdi-controller"
-      >
-        {{ $t("navbar.playGame") }}
       </v-btn>
 
       <template v-if="loggedIn">
@@ -77,7 +68,7 @@
       </template>
     </div>
 
-    <v-spacer class="d-none d-md-flex" />
+    <v-spacer class="d-none d-lg-flex" />
 
     <!-- LANGUAGE -->
     <ClientOnly>
@@ -117,7 +108,7 @@
     </ClientOnly>
 
     <!-- LOGIN DESKTOP -->
-    <div class="d-none d-md-flex align-center">
+    <div class="d-none d-lg-flex align-center">
       <template v-if="loggedIn">
         <span class="user-name">
           {{ user?.firstName || "User" }}
@@ -141,7 +132,7 @@
     </div>
 
     <!-- MOBILE BUTTON -->
-    <v-app-bar-nav-icon class="mobile-menu d-md-none" @click="drawer = true" />
+    <v-app-bar-nav-icon class="mobile-menu d-lg-none" @click="drawer = true" />
   </v-app-bar>
 
   <!-- MOBILE DRAWER -->
@@ -160,9 +151,9 @@
       />
 
       <v-list-item
-        to="/game"
-        :title="$t('navbar.playGame')"
-        prepend-icon="mdi-controller"
+        href="https://gamefb-bike-ten.vercel.app" target="_blank" rel="noopener noreferrer"
+        :title="$t('navbar.externalBike')"
+        prepend-icon="mdi-open-in-new"
         @click="drawer = false"
       />
 
@@ -302,6 +293,8 @@ async function handleLogout() {
   color: var(--text);
 }
 .user-name {
+  max-width: 10rem;
+  overflow-wrap: anywhere;
   color: var(--text);
   font-weight: 600;
   margin-right: 12px;
@@ -323,7 +316,12 @@ async function handleLogout() {
   background: var(--surface) !important;
   color: var(--text);
 }
+@media (max-width: 360px) {
+  .logo-link { display: none; }
+}
 :deep(.v-list-item-title) {
+  white-space: normal;
+  overflow-wrap: anywhere;
   color: var(--text);
 }
 :deep(.v-list-item) {

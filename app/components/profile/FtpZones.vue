@@ -38,6 +38,7 @@ const zones = computed(() => computeZones(props.ftp, FTP_ZONES));
 
 <style scoped>
 .zones-card {
+  container-type: inline-size;
   background: var(--surface, #ffffff);
   border: 1px solid var(--border, #e5e7eb);
   border-radius: 16px;
@@ -109,6 +110,7 @@ const zones = computed(() => computeZones(props.ftp, FTP_ZONES));
 }
 
 .zone-dot {
+  flex-shrink: 0;
   width: 8px;
   height: 8px;
   border-radius: 50%;
@@ -117,13 +119,11 @@ const zones = computed(() => computeZones(props.ftp, FTP_ZONES));
 }
 
 .zone-name {
+  overflow-wrap: anywhere;
   font-size: 12px;
   font-weight: 700;
   color: var(--text, #111827);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  max-width: 100px;
+  min-width: 0;
 }
 
 /* --- DESCRIZIONE E RANGE --- */
@@ -131,9 +131,8 @@ const zones = computed(() => computeZones(props.ftp, FTP_ZONES));
   font-size: 12px;
   color: var(--text-muted, #6b7280);
   flex: 1;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  min-width: 0;
+  overflow-wrap: anywhere;
 }
 
 .zone-range {
@@ -150,17 +149,14 @@ const zones = computed(() => computeZones(props.ftp, FTP_ZONES));
   font-weight: 500;
   margin-left: 2px;
 }
-@media (max-width: 520px) {
-  .zones-card {
-    padding: 20px 16px;
-  }
+@container (max-width: 480px) {
 
   .zone-row {
     display: grid;
-    grid-template-columns: 1fr auto;
+    grid-template-columns: minmax(0, 1fr) auto;
     grid-template-areas:
       "badge range"
-      "description range";
+      "description description";
     gap: 4px 8px;
     align-items: center;
   }
@@ -185,8 +181,5 @@ const zones = computed(() => computeZones(props.ftp, FTP_ZONES));
     align-self: center;
   }
 
-  .zone-name {
-    max-width: 100px;
-  }
 }
 </style>

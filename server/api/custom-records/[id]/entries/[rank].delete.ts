@@ -1,6 +1,6 @@
 import { prisma } from "../../../../utils/db";
 
-interface RecordEntry {
+type RecordEntry = {
   value: number;
   date: string;
   description?: string | null;

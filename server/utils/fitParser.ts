@@ -16,7 +16,7 @@ export function parseFitFile(buffer: Buffer): Promise<any> {
 
   return new Promise((resolve, reject) => {
     // ritorna una Promise che risolve con i dati del file .fit
-    fitParser.parse(buffer, (error: any, result: any) => {
+    fitParser.parse(Buffer.from(buffer), (error: any, result: any) => {
       if (error) reject(error);
       else resolve(result);
     });
