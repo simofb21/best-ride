@@ -4,7 +4,7 @@
     <NuxtLink to="/" class="brand">Best Ride</NuxtLink>
 
     <NuxtLink to="/" class="logo-link">
-      <img src="/favicon.ico" alt="Logo" height="40" width="40" />
+      <img src="/apple-touch-icon.png" alt="Logo" height="40" width="40" />
     </NuxtLink>
 
     <v-spacer />
