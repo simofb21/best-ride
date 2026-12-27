@@ -120,7 +120,6 @@ export default defineNuxtConfig({
                 "multipart/x-zip",
                 "application/fit",
                 "application/vnd.ant.fit",
-                "image/png",
               ],
             },
           ],
@@ -129,7 +128,9 @@ export default defineNuxtConfig({
     },
 
     workbox: {
-      navigateFallback: "/",
+      importScripts: ["/share-worker.js"],
+      // SSR routes have no static index in the Workbox precache.
+      navigateFallback: null,
       globPatterns: ["**/*.{js,css,html,png,svg,ico,woff,woff2}"],
       runtimeCaching: [
         {
@@ -159,7 +160,7 @@ export default defineNuxtConfig({
 
     devOptions: {
       enabled: true,
-      type: "module",
+      type: "classic",
     },
   },
 });

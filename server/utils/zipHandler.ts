@@ -10,6 +10,7 @@ export function extractFitFromUpload(buffer: Buffer, filename: string): Buffer {
   const zip = new AdmZip(buffer);
   const entries = zip.getEntries().filter((e) => !e.isDirectory);
   const fitEntries = entries.filter((e) =>
+    !e.entryName.split("/").some(part => part === "__MACOSX" || part.startsWith("._")) &&
     e.entryName.toLowerCase().endsWith(".fit"),
   );
 
@@ -20,17 +21,19 @@ export function extractFitFromUpload(buffer: Buffer, filename: string): Buffer {
     });
   }
 
-  if (entries.length > 1) {
+  if (fitEntries.length > 1) {
     throw createError({
       statusCode: 400,
-      message: "The zip file must contain only one .fit file, no other files",
+      message: "The zip file must contain exactly one .fit file",
     });
   }
 
-  const extracted = fitEntries[0]!.getData();
-
   // Protezione zip bomb: il file estratto non può superare 25MB
   const MAX_EXTRACTED = 25 * 1024 * 1024;
+  if (fitEntries[0]!.header.size > MAX_EXTRACTED) {
+    throw createError({ statusCode: 413, message: "Extracted FIT exceeds 25MB" });
+  }
+  const extracted = fitEntries[0]!.getData();
   if (extracted.length > MAX_EXTRACTED) {
     throw createError({
       statusCode: 400,

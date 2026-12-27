@@ -20,6 +20,15 @@
         {{ $t("navbar.tutorial") }}
       </v-btn>
 
+      <v-btn
+        href="https://gamefb-bike-ten.vercel.app/" target="_blank" rel="noopener noreferrer"
+        variant="text"
+        class="nav-link"
+        prepend-icon="mdi-controller"
+      >
+        {{ $t("navbar.playGame") }}
+      </v-btn>
+
       <template v-if="loggedIn">
         <v-btn
           to="/upload"
@@ -151,9 +160,9 @@
       />
 
       <v-list-item
-        href="https://gamefb-bike-ten.vercel.app" target="_blank" rel="noopener noreferrer"
-        :title="$t('navbar.externalBike')"
-        prepend-icon="mdi-open-in-new"
+        href="https://gamefb-bike-ten.vercel.app/" target="_blank" rel="noopener noreferrer"
+        :title="$t('navbar.playGame')"
+        prepend-icon="mdi-controller"
         @click="drawer = false"
       />
 

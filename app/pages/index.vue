@@ -60,6 +60,7 @@ import { onMounted } from "vue";
 
 onMounted(() => {
   document.title = "Home - Best Ride";
+  if (loggedIn.value && sessionStorage.getItem("rideShare")) void navigateTo("/upload");
 });
 </script>
 

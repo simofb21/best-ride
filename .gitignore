@@ -28,3 +28,4 @@ generated/prisma
 prisma/migrations/*
 tests/activityDuration.tests.ts
 !prisma/migrations/20261227190000_bryton_inbox/
+!prisma/migrations/20261227220000_remove_import_inbox/

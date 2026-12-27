@@ -1,6 +1,7 @@
 <!-- app/app.vue -->
 <template>
   <v-app>
+    <NuxtPwaManifest />
     <Navbar />
     <v-main>
       <NuxtPage />

@@ -1,7 +1,7 @@
 {
   "navbar": {
     "tutorial": "Tutorial",
-    "externalBike": "FB Bike ↗",
+    "playGame": "Gioca",
     "upload": "Carica",
     "activity": "Ultima attività",
     "records": "Record",
@@ -21,7 +21,7 @@
     "latestRide": "Ultima Pedalata",
     "myRecords": "I Miei Record",
     "customRecords": "Record Personalizzati",
-    "externalBike": "FB Bike ↗",
+    "playGame": "Gioca",
 
     "account": "Account",
     "profile": "Profilo",
@@ -84,11 +84,14 @@
       "uploadActivity": "Carica Attività",
       "latestRide": "Ultima pedalata",
       "myRecords": "I miei record",
-      "customRecords": "Record personalizzati"
+      "customRecords": "Record personalizzati",
+      "playGame": "Gioca"
     }
   },
   "upload": {
-    "brytonHint": "Riepiloghi ricevuti tramite Terra. Seleziona un’uscita per confermare lo sforzo. Per mappa, giri e potenza usa il FIT originale prima del salvataggio.",
+    "importHelp": "Condivisione file",
+    "shareHelp": "Su Android installa Best Ride da Chrome. Da File scegli un FIT o uno ZIP con una sola attività FIT, poi Condividi → Best Ride. Conferma il caricamento qui. Se Best Ride non compare, seleziona il file qui sotto.",
+    "shareFailed": "File non disponibile. Condividi di nuovo un solo FIT o ZIP oppure selezionalo manualmente.",
     "title": "Analisi dei dati",
     "eyebrow": "Carica un file .fit o un file .zip contenente il file .fit",
 

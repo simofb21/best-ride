@@ -79,7 +79,9 @@ Grafico radar con 8 assi che mostra il profilo fisiologico del ciclista (neuromu
 Zone di allenamento personalizzate basate su FTP e soglia anaerobica, con w/kg e messaggio motivazionale basato sul livello.
 
 ### PWA installabile
-Best Ride funziona come app nativa su Android e desktop. Su Android è possibile condividere file `.fit` e `.zip` direttamente da altre app verso Best Ride.
+Su Android apri il sito HTTPS in Chrome e installa Best Ride. Apri l’app e accedi. Da File seleziona un `.fit` o uno `.zip` e scegli **Condividi → Best Ride**. Controlla il nome e avvia l’analisi. Se il dispositivo non offre questa opzione, seleziona il file nella pagina di caricamento.
+
+Lo ZIP deve contenere una sola attività FIT, anche in una sottocartella. Sono ammessi file accessori. Il limite è 25 MB sia per lo ZIP sia per il FIT estratto. La condivisione usa la cache locale durante l’accesso. L’app rimuove il file dalla cache quando lo recupera. I file abbandonati scadono dopo 15 minuti e vengono eliminati alla condivisione successiva.
 
 ---
 
@@ -141,18 +143,6 @@ NUXT_OAUTH_GOOGLE_CLIENT_SECRET=il-tuo-client-secret
 Per le credenziali Google OAuth, aggiungi questi URI di redirect autorizzati nella Google Cloud Console:
 - `http://localhost:3000/auth/google` (sviluppo)
 - `https://tuodominio.vercel.app/auth/google` (produzione)
-
-### Bryton Active tramite Terra (opzionale, un account)
-
-La [connessione Bryton di Terra](https://tryterra.co/integrations/brytonsport) richiede un account Terra e l’autorizzazione del ciclista. Verifica disponibilità e costi prima di attivarla.
-
-1. Prova prima in staging con la migrazione additiva `20261227190000_bryton_inbox`. Il webhook è disabilitato senza configurazione.
-2. Abilita Bryton su Terra e collega l’account Bryton Active tramite il widget Terra. Usa una connessione dedicata. Verifica che il titolare del profilo Best Ride abbia autorizzato l’importazione e accettato l’informativa.
-3. Imposta solo sul server `TERRA_SIGNING_SECRET` (segreto di firma webhook), `TERRA_BRYTON_USER_ID` (user_id della connessione Terra) e `BEST_RIDE_BRYTON_USER_ID` (id numerico del corrispondente profilo Best Ride). Controlla l’abbinamento prima di abilitare la consegna.
-4. Configura su Terra una destinazione webhook HTTPS con percorso `/api/bryton/webhook`, eventi Activity in JSON, senza compressione. Sincronizza un’uscita su Bryton Active e verifica la consegna firmata. Il server accetta provider BRYTON o BRYTONSPORT e timestamp di firma entro cinque minuti. Controlla i limiti di dimensione del tuo hosting.
-5. Apri **Carica** dopo la sincronizzazione. Seleziona il riepilogo, indica la fatica percepita e conferma. La conferma aggiorna lo storico e i record. Verifica che un secondo invio della stessa uscita non la duplichi.
-
-La coda conserva i riepiloghi per utente e istante di partenza UTC. Mostra i 30 più recenti. Annullare la revisione lascia il riepilogo in coda. Il salvataggio elimina le voci con identico orario di partenza. Orari diversi fra FIT e Terra possono causare duplicati. Per conservare traccia GPS, giri e campioni di potenza, importa il FIT originale prima di salvare il riepilogo. La cancellazione dell’account elimina anche la relativa coda. Per interrompere la sincronizzazione disconnetti Bryton da Terra e rimuovi le variabili.
 
 ### Analisi AI e controlli locali
 
@@ -257,7 +247,9 @@ Radar chart with 8 axes showing the cyclist's physiological profile (neuromuscul
 Personalized training zones based on FTP and anaerobic threshold, with W/kg display and motivational message based on current level.
 
 ### Installable PWA
-Best Ride works as a native app on Android and desktop. On Android, `.fit` and `.zip` files can be shared directly from other apps to Best Ride.
+On Android install Best Ride from the HTTPS site in Chrome, open it and sign in. In Files select a `.fit` or `.zip` and choose **Share → Best Ride**. Check the filename and start analysis. If sharing is unavailable, choose the file on the upload page.
+
+ZIP archives can include folders and extra files alongside one FIT activity. Both the archive and the extracted FIT must be at most 25 MB each. Shared files are cached locally during sign-in and removed on retrieval. Abandoned files expire after 15 minutes and are removed on the next share.
 
 ---
 

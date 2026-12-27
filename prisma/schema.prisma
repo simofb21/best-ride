@@ -32,7 +32,6 @@ model User {
   activities          Activity[]
   lastActivity        LastActivity?
   pendingActivity     PendingActivity?
-  brytonRides         BrytonRide[]
   processedActivities ProcessedActivity[]
   customRecords       CustomRecord[]
 
@@ -619,15 +618,4 @@ model RecordHr1h {
 
   @@unique([userId, rank])
   @@map("record_hr_1h")
-}
-
-model BrytonRide {
-  userId       Int
-  sourceId     String @db.VarChar(64)
-  activityDate DateTime
-  session      Json
-  user         User @relation(fields: [userId], references: [id], onDelete: Cascade)
-
-  @@id([userId, sourceId])
-  @@map("bryton_rides")
 }

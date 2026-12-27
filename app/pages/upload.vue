@@ -12,14 +12,10 @@
       </div>
     </header>
 
-    <section v-if="!result && brytonRides?.length" class="bryton-inbox">
-      <h2>Bryton Active</h2>
-      <p>{{ t("upload.brytonHint") }}</p>
-      <button v-for="ride in brytonRides" :key="ride.sourceId" type="button"
-        :disabled="loading" @click="uploadFile(ride.sourceId)">
-        {{ new Date(ride.activityDate).toLocaleString(locale) }} · {{ ride.km }} km →
-      </button>
-    </section>
+    <details v-if="!result" class="share-help">
+      <summary>{{ t("upload.importHelp") }}</summary>
+      <p>{{ t("upload.shareHelp") }}</p>
+    </details>
 
     <!-- Dropzone / Input File -->
     <div
@@ -34,7 +30,7 @@
       <input
         ref="fileInput"
         type="file"
-        accept=".fit,.zip"
+        accept=".fit,.zip,application/zip,application/x-zip-compressed,application/octet-stream"
         class="hidden-input"
         @change="onFileChange"
       />
@@ -306,6 +302,29 @@ function setFile(file: File | null) {
   resetActivityFeedback();
 }
 
+onMounted(async () => {
+  const id = sessionStorage.getItem("rideShare");
+  if (!id) return;
+  sessionStorage.removeItem("rideShare");
+  if (id === "invalid" || id === "large") {
+    error.value = id === "invalid" ? t("upload.errors.invalidType") :
+      t("upload.errors.tooLarge", { size: MAX_SIZE_MB });
+    return;
+  }
+  try {
+    const cache = await caches.open("ride-shares");
+    const key = (await cache.keys()).find(item => new URL(item.url).pathname === "/shared/" + id);
+    if (!key) throw new Error();
+    const response = await cache.match(key);
+    await cache.delete(key);
+    if (!response || Number(new URL(key.url).searchParams.get("expires")) <= Date.now()) throw new Error();
+    const name = decodeURIComponent(response.headers.get("X-Filename") || "");
+    setFile(new File([await response.blob()], name));
+  } catch {
+    error.value = t("upload.shareFailed");
+  }
+});
+
 function triggerFileInput() {
   fileInput.value?.click();
 }
@@ -344,11 +363,9 @@ function resetUpload() {
   }
 }
 
-const { data: brytonRides } = await useFetch("/api/bryton", { server: false });
-
-async function uploadFile(brytonId?: string) {
+async function uploadFile() {
   if (loading.value) return;
-  if (!brytonId && !selectedFile.value) {
+  if (!selectedFile.value) {
     appToast.warning(t("notifications.selectActivityFile"), {
       toastId: "upload-file-required",
     });
@@ -359,8 +376,7 @@ async function uploadFile(brytonId?: string) {
   error.value = "";
 
   const formData = new FormData();
-  if (brytonId) formData.append("brytonId", brytonId);
-  else if (selectedFile.value) formData.append("file", selectedFile.value);
+  formData.append("file", selectedFile.value);
 
   try {
     const uploadResult = await $fetch<any>("/api/upload", {
@@ -739,16 +755,10 @@ async function confirmSaveActivity() {
   }
 }
 
-.bryton-inbox {
+.share-help {
   display: grid;
   gap: 10px;
   margin-bottom: 20px;
 }
-.bryton-inbox button {
-  text-align: left;
-  padding: 12px;
-  border-radius: 12px;
-  border: 1px solid var(--border);
-  color: var(--accent-strong);
-}
+.share-help summary { cursor: pointer; }
 </style>

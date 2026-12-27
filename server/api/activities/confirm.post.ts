@@ -217,12 +217,6 @@ export default defineEventHandler(async (event) => {
           const activity = pendingPayload.lastActivityData.activity;
           const trainingLoad = pendingPayload.lastActivityData.training_load;
           const activityDate = parseActivityDate(activity.activityDate);
-          const isBryton = pendingPayload.lastActivityData.importSource === "bryton";
-          const sameRide = (isBryton || userId === Number(process.env.BEST_RIDE_BRYTON_USER_ID)) && await tx.activity.findFirst({
-            where: { userId, activityDate, ...(isBryton ? {} : { filename: "Bryton Active" }) },
-            select: { id: true },
-          });
-          if (sameRide) throw createError({ statusCode: 409, statusMessage: "Ride already saved" });
           const latestArchivedActivity = await tx.activity.findFirst({
             where: { userId },
             orderBy: [{ activityDate: "desc" }, { id: "desc" }],
@@ -534,9 +528,6 @@ export default defineEventHandler(async (event) => {
             }
           }
 
-          if (isBryton || userId === Number(process.env.BEST_RIDE_BRYTON_USER_ID)) {
-            await tx.brytonRide.deleteMany({ where: { userId, activityDate } });
-          }
           await tx.pendingActivity.delete({ where: { userId } });
 
           return {

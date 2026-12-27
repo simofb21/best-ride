@@ -35,17 +35,6 @@ export default defineEventHandler(async (event) => {
   const formData = await readMultipartFormData(event);
   const fitFile = formData?.find((item) => item.name === "file");
 
-  const brytonId = formData?.find(item => item.name === "brytonId")?.data.toString();
-  if (brytonId && !fitFile) {
-    if (userId !== Number(process.env.BEST_RIDE_BRYTON_USER_ID) || !/^[a-f0-9]{64}$/.test(brytonId))
-      throw createError({ statusCode: 404 });
-    const ride = await prisma.brytonRide.findUnique({
-      where: { userId_sourceId: { userId, sourceId: brytonId } },
-    });
-    if (!ride) throw createError({ statusCode: 404 });
-    return analyzeRide(userId, brytonId, "Bryton Active", { sessions: [ride.session] }, true);
-  }
-
   if (!fitFile) {
     throw createError({ statusCode: 400, message: "No file received" });
   }
@@ -126,7 +115,7 @@ export default defineEventHandler(async (event) => {
   return analyzeRide(userId, sourceId, fitFile.filename?.trim() || "activity.fit", data);
 });
 
-async function analyzeRide(userId: number, sourceId: string, filenameForStorage: string, data: any, bryton = false) {
+async function analyzeRide(userId: number, sourceId: string, filenameForStorage: string, data: any) {
   const records = data.records || [];
   const session_ = data.sessions?.[0];
 
@@ -249,7 +238,6 @@ async function analyzeRide(userId: number, sourceId: string, filenameForStorage:
     normalized_power: normalizedPower,
   };
   const lastActivityData = {
-    ...(bryton ? { importSource: "bryton" } : {}),
     activity: activityWithNormalizedPower,
     power_records,
     training_load,

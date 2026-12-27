@@ -1,7 +1,7 @@
 {
   "navbar": {
     "tutorial": "Tutorial",
-    "externalBike": "FB Bike ↗",
+    "playGame": "Play Game",
     "upload": "Upload",
     "activity": "Activity",
     "records": "Records",
@@ -22,7 +22,7 @@
     "latestRide": "Latest Ride",
     "myRecords": "My Records",
     "customRecords": "Custom Records",
-    "externalBike": "FB Bike ↗",
+    "playGame": "Play Game",
 
     "account": "Account",
     "profile": "Profile",
@@ -84,11 +84,14 @@
       "uploadActivity": "Upload new activity",
       "latestRide": "Latest ride",
       "myRecords": "My records",
-      "customRecords": "Custom records"
+      "customRecords": "Custom records",
+      "playGame": "Play Game"
     }
   },
   "upload": {
-    "brytonHint": "Summaries received via Terra. Select a ride to confirm exertion. For maps, laps and power, upload the original FIT before saving.",
+    "importHelp": "Sharing files",
+    "shareHelp": "On Android install Best Ride from Chrome. In Files select a FIT or a ZIP containing one FIT, then Share → Best Ride. Confirm the upload here. If Best Ride is missing, choose the file below.",
+    "shareFailed": "File unavailable. Share one FIT or ZIP again or select it manually.",
     "title": "Activity Analysis",
     "eyebrow": "Upload a .fit file or the .zip file that contains the .fit file",
 
