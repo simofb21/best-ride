@@ -171,6 +171,8 @@ npm run build
 
 Lo script esegue automaticamente `prisma generate && prisma migrate deploy && nuxt build`.
 
+Su Neon, lascia il pooler in `DATABASE_URL` per l’app. La CLI Prisma usa `DIRECT_URL` oppure `DATABASE_URL_UNPOOLED` se disponibile. In assenza di entrambe ricava l’host diretto rimuovendo `-pooler` dagli endpoint Neon standard. Su Vercel verifica che gli URL puntino allo stesso database e branch per ogni ambiente.
+
 ---
 
 ## Sviluppi futuri
@@ -327,6 +329,8 @@ npm run build
 ```
 
 The script automatically runs `prisma generate && prisma migrate deploy && nuxt build`.
+
+On Neon, keep the pooled `DATABASE_URL` for the app. Prisma CLI uses `DIRECT_URL` or `DATABASE_URL_UNPOOLED` when available. Otherwise it removes `-pooler` from standard Neon endpoint hosts. On Vercel, ensure the URLs point to the same database and branch in each environment.
 
 ---
 
