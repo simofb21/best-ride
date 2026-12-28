@@ -72,7 +72,6 @@ export default defineEventHandler(async (event) => {
 
   if (
     lastActivity.aiAnalysisStatus === "failed" ||
-    lastActivity.aiAnalysisStatus === "ready" ||
     lastActivity.aiAnalysisStatus === "generating"
   ) {
     return { status: "failed" as const };

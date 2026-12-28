@@ -1,7 +1,10 @@
+import { ActivityCalculationFlag } from "../../../shared/utils/activityArchive";
 import { prisma } from "../../utils/db";
 import { z } from "zod";
 import {
   buildTrainingAnalysisInput,
+  historyWindowMs,
+  summarizePriorRides,
   generateTrainingAnalysis,
   hashTrainingAnalysisInput,
   trainingAnalysisReportSchema,
@@ -47,7 +50,10 @@ export default defineEventHandler(async (event) => {
   }
 
   const [lastActivity, user] = await Promise.all([
-    prisma.lastActivity.findUnique({ where: { userId } }),
+    prisma.lastActivity.findUnique({
+      where: { userId },
+      include: { activity: { select: { activityDate: true } } },
+    }),
     prisma.user.findUnique({
       where: { id: userId },
       select: {
@@ -99,7 +105,8 @@ export default defineEventHandler(async (event) => {
   const retryBefore = new Date(
     now - AI_ANALYSIS_FAILED_RETRY_COOLDOWN_MS,
   );
-  const attemptCount = lastActivity.aiAnalysisAttemptCount;
+  const replacingLegacy = lastActivity.aiAnalysisStatus === "ready";
+  const attemptCount = replacingLegacy ? 0 : lastActivity.aiAnalysisAttemptCount;
   const lastAttemptAt = lastActivity.aiAnalysisStartedAt;
   const generationIsStale =
     lastActivity.aiAnalysisStatus === "generating" &&
@@ -132,9 +139,9 @@ export default defineEventHandler(async (event) => {
       id: lastActivity.id,
       sourceId: lastActivity.sourceId,
       uploadedAt: lastActivity.uploadedAt,
-      aiAnalysisAttemptCount: {
-        lt: AI_ANALYSIS_MAX_GENERATION_ATTEMPTS,
-      },
+      ...(replacingLegacy
+        ? { aiAnalysisStatus: "ready", aiAnalysisHash: lastActivity.aiAnalysisHash }
+        : { aiAnalysisAttemptCount: { lt: AI_ANALYSIS_MAX_GENERATION_ATTEMPTS } }),
       OR: [
         { aiAnalysisStatus: null },
         { aiAnalysisStatus: "ready" },
@@ -157,7 +164,7 @@ export default defineEventHandler(async (event) => {
     data: {
       aiAnalysisStatus: "generating",
       aiAnalysisStartedAt: startedAt,
-      aiAnalysisAttemptCount: { increment: 1 },
+      aiAnalysisAttemptCount: replacingLegacy ? 1 : { increment: 1 },
     },
   });
 
@@ -166,10 +173,25 @@ export default defineEventHandler(async (event) => {
     return { status: "generating" as const };
   }
 
-  const input = buildTrainingAnalysisInput(user, lastActivity.data);
-  const inputHash = hashTrainingAnalysisInput(input);
-
   try {
+    const start = lastActivity.activity?.activityDate;
+    const rides = start ? await prisma.activity.findMany({
+      where: {
+        userId,
+        activityDate: { gte: new Date(start.getTime() - historyWindowMs), lt: start },
+      },
+      select: {
+        activityDate: true, durationSeconds: true, elevationGainMeters: true,
+        perceivedExertion: true, trainingStress: true, calculationFlags: true,
+      },
+    }) : [];
+    const history = start ? summarizePriorRides(start, rides.map(ride => ({
+      ...ride,
+      trainingStress: ride.calculationFlags & ActivityCalculationFlag.ftpFallback
+        ? null : ride.trainingStress,
+    }))) : undefined;
+    const input = buildTrainingAnalysisInput(user, lastActivity.data, history);
+    const inputHash = hashTrainingAnalysisInput(input);
     const { report, model } = await generateTrainingAnalysis(input);
     const saved = await prisma.lastActivity.updateMany({
       where: {

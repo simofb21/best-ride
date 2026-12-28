@@ -380,7 +380,7 @@
   "aiAnalysis": {
     "title": "Analisi AI",
     "requestTitle": "Vuoi un'analisi personalizzata?",
-    "requestHint": "La genereremo soltanto quando la richiedi, così non verranno utilizzati crediti se non ti serve.",
+    "requestHint": "Gemini userà i dati dell’uscita, il profilo sportivo e il carico recente per suggerirti il prossimo allenamento. Genera il report solo quando vuoi.",
     "generate": "Genera analisi AI",
     "reportLabel": "Report personalizzato dell'allenamento",
     "generating": "Analisi dell'allenamento in corso",
@@ -394,7 +394,7 @@
     "recovery": "Recupero suggerito",
     "recoveryHours": "{hours} h",
     "nextSession": "Prossimo allenamento suggerito",
-    "disclaimer": "Indicazioni generate dall'AI esclusivamente sui dati disponibili dell'attività. Non sono un parere medico: adattale alle tue sensazioni.",
+    "disclaimer": "Adatta l’allenamento alle tue sensazioni. Le indicazioni dell’AI non sostituiscono un parere medico.",
     "workoutTypes": {
       "recovery": "Recupero",
       "endurance": "Resistenza",

@@ -37,10 +37,10 @@
             <h3>{{ localizedReport.title }}</h3>
           </div>
           <div class="report-badges">
-            <span class="badge workout-badge">
+            <span v-if="report.workoutType !== 'unknown'" class="badge workout-badge">
               {{ $t(`aiAnalysis.workoutTypes.${report.workoutType}`) }}
             </span>
-            <span class="badge" :class="`load-${report.loadLevel}`">
+            <span v-if="report.loadLevel !== 'unknown'" class="badge" :class="`load-${report.loadLevel}`">
               {{ $t(`aiAnalysis.loadLevels.${report.loadLevel}`) }}
             </span>
           </div>
@@ -139,7 +139,7 @@ interface LocalizedTrainingReport {
 }
 
 interface TrainingAnalysisReport {
-  schemaVersion: 1;
+  schemaVersion: 2;
   workoutType:
     | "recovery"
     | "endurance"
@@ -253,7 +253,7 @@ function normalizeReport(value: unknown): TrainingAnalysisReport | null {
   const loadLevels = ["low", "moderate", "high", "very_high", "unknown"];
 
   if (
-    item.schemaVersion !== 1 ||
+    item.schemaVersion !== 2 ||
     !workoutTypes.includes(String(item.workoutType)) ||
     !loadLevels.includes(String(item.loadLevel)) ||
     typeof item.recoveryHours !== "number" ||

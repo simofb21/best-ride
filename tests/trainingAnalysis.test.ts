@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { buildTrainingAnalysisInput, generateTrainingAnalysis } from "../server/utils/trainingAnalysis.ts";
+import { buildTrainingAnalysisInput, summarizePriorRides, generateTrainingAnalysis } from "../server/utils/trainingAnalysis.ts";
 
 const user = { weightKg:null, ftp:250, anaerobicThreshold:null, sex:null, dateOfBirth:null,
   trainingStress:0, trainingStressActivityCount:0, trainingStressStartedAt:null, trainingStressLastActivityAt:null };
@@ -33,7 +33,7 @@ test("missing power does not mean low load or imply a recovery time", async t =>
     else process.env.GEMINI_API_KEY = previous;
   });
   const locale = {title:"Ride",summary:"Summary",loadAssessment:"Unknown",strengths:[],cautions:[],nextSession:"Easy"};
-  const text = JSON.stringify({schemaVersion:1,workoutType:"sprint",loadLevel:"low",recoveryHours:24,it:locale,en:locale});
+  const text = JSON.stringify({schemaVersion:2,workoutType:"sprint",loadLevel:"low",recoveryHours:24,it:locale,en:locale});
   t.mock.method(globalThis,"fetch",async () => Response.json({candidates:[{content:{parts:[{text}]}}]}));
   const {report} = await generateTrainingAnalysis(input);
   assert.equal(report.loadLevel,"unknown");
@@ -58,14 +58,43 @@ test("power-only ride keeps the workout and drops heart rate disclaimers in both
   });
   const locale = {title:"Tempo",summary:"60 min a 200 W. Senza cardio l’analisi è incompleta.",
     loadAssessment:"64 TSS",strengths:[],cautions:["Manca la FC"],nextSession:"30 min RPE 2/10"};
-  const text = JSON.stringify({schemaVersion:1,workoutType:"tempo",loadLevel:"moderate",recoveryHours:12,
+  const text = JSON.stringify({schemaVersion:2,workoutType:"tempo",loadLevel:"moderate",recoveryHours:12,
     it:locale,en:{...locale,summary:"60 min at 200 W. No heart rate data.",cautions:["Missing HR"]}});
-  t.mock.method(globalThis,"fetch",async () => Response.json({candidates:[{content:{parts:[{text}]}}]}));
-  const {report} = await generateTrainingAnalysis(buildTrainingAnalysisInput(user,ride));
+  t.mock.method(globalThis, "fetch", async (_url: unknown, init: RequestInit) => {
+    const body = JSON.parse(String(init.body));
+    const payload = JSON.parse(body.contents[0].parts[0].text.split("\n")[1]);
+    assert.equal(payload.calculation_context.ftp_w, 250);
+    assert.equal(payload.calculation_context.hr_threshold_bpm, undefined);
+    assert.equal(payload.activity.sensor_availability, undefined);
+    assert.equal(payload.recent_training.prior_7_days.rides, 0);
+    assert.ok(!JSON.stringify(payload).includes("private"));
+    return Response.json({candidates:[{content:{parts:[{text}]}}]});
+  });
+  const input = buildTrainingAnalysisInput(user, {
+    ...ride, calculation_context: {...ride.calculation_context,
+      anaerobicThresholdUsed:170, anaerobicThresholdFallback:false},
+  }, summarizePriorRides(new Date(), []));
+  const {report} = await generateTrainingAnalysis(input);
   assert.equal(report.it.summary,"60 min a 200 W.");
   assert.equal(report.en.summary,"60 min at 200 W.");
   assert.deepEqual(report.it.cautions,[]);
   assert.deepEqual(report.en.cautions,[]);
   assert.equal(report.it.nextSession,locale.nextSession);
   assert.equal(report.loadLevel,"moderate");
+});
+
+test("history splits trailing weeks without counting the current ride or treating missing stress as zero", () => {
+  const start = new Date("2026-04-20T08:00:00Z");
+  const prior = (days:number, trainingStress:number|null) => ({
+    activityDate:new Date(+start-days*86400000), durationSeconds:3600,
+    elevationGainMeters:150, perceivedExertion:6, trainingStress, notes:"private",
+  });
+  const result = summarizePriorRides(start, [
+    prior(14,null),prior(15,100),prior(7,60),prior(1,null),prior(0,64),prior(-1,50),
+  ]);
+  assert.deepEqual(result.prior_7_days,{rides:2,minutes:120,climbing_m:300,rides_with_stress:1,stress:60});
+  assert.equal(result.preceding_7_days.rides,1);
+  assert.equal(result.preceding_7_days.stress,undefined);
+  assert.deepEqual(result.latest_prior_rides.map(r=>r.hours_before_start),[24,168,336]);
+  assert.ok(!JSON.stringify(result).includes("private"));
 });
