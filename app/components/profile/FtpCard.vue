@@ -1,8 +1,8 @@
 <template>
   <div v-if="wkg" class="card ftp-card">
     <div class="wkg-hero">
-      <span class="wkg-unit">Your FTP is </span>
-      <span class="wkg-value"> {{ wkg.toFixed(2) }}</span>
+      <span class="wkg-unit">{{ $t("profileComponents.yourFtp") }} </span>
+      <span class="wkg-value"> {{ wkg.toLocaleString($i18n.locale, { minimumFractionDigits: 2, maximumFractionDigits: 2 }) }}</span>
       <span class="wkg-unit">W/kg</span>
     </div>
     <p v-if="ftpMessage" class="ftp-message">{{ ftpMessage }}</p>
@@ -22,10 +22,7 @@ const wkg = computed(() => {
   return props.ftp / props.weightKg;
 });
 
-const ftpMessage = computed(() => {
-  if (wkg.value == null) return "";
-  return getFtpMessage(wkg.value);
-});
+const ftpMessage = useFtpMessage(wkg);
 </script>
 
 <style scoped>

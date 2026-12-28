@@ -52,11 +52,11 @@ const ERROR_COPY = {
 } as const;
 
 const props = defineProps<{ error: PageError }>();
-const language = ref<keyof typeof ERROR_COPY>("en");
+const { locale } = useI18n();
 const heading = ref<HTMLElement | null>(null);
 const headingId = "best-ride-error-title";
 
-const copy = computed(() => ERROR_COPY[language.value]);
+const copy = computed(() => locale.value === "it" ? ERROR_COPY.it : ERROR_COPY.en);
 const statusCode = computed(() => props.error.statusCode ?? props.error.status ?? 500);
 const isNotFound = computed(() => statusCode.value === 404);
 const title = computed(() =>
@@ -66,11 +66,12 @@ const message = computed(() =>
   isNotFound.value ? copy.value.notFoundMessage : copy.value.message,
 );
 
+useHead(() => ({
+  title: `${title.value} - Best Ride`,
+  htmlAttrs: { lang: locale.value },
+}));
+
 onMounted(async () => {
-  const detectedLanguage =
-    document.documentElement.lang || navigator.language || "en";
-  language.value = detectedLanguage.toLowerCase().startsWith("it") ? "it" : "en";
-  document.title = `${title.value} - Best Ride`;
   await nextTick();
   heading.value?.focus();
 });

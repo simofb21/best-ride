@@ -1,7 +1,7 @@
 <template>
   <div class="map-panel">
     <button class="panel-header" @click="toggleMap">
-      <span>Route Map</span>
+      <span>{{ $t("activityComponents.routeMap") }}</span>
       <v-icon
         class="chevron"
         :icon="isOpen ? 'mdi-chevron-up' : 'mdi-chevron-down'"
@@ -11,13 +11,13 @@
 
     <div class="panel-body" :class="{ 'is-open': isOpen }">
       <div v-if="mapError" class="no-data">
-        {{ mapError }}
+        {{ t(mapError) }}
       </div>
       <div v-else-if="allGpsInvalid" class="no-data">
         {{ t("notifications.invalidGpsData") }}
       </div>
       <div v-else-if="!normalizedPoints.length" class="no-data">
-        No GPS data in this activity
+        {{ $t("activityComponents.noGps") }}
       </div>
       <div v-else ref="mapContainer" class="map-container" />
     </div>
@@ -116,7 +116,7 @@ const initMap = async () => {
     const points = normalizedPoints.value;
 
     if (!points.length) {
-      mapError.value = t("notifications.invalidGpsData");
+      mapError.value = "notifications.invalidGpsData";
       notifyInvalidGps();
       return;
     }
@@ -162,8 +162,8 @@ const initMap = async () => {
     }, 200);
   } catch (error) {
     console.error("Leaflet initialization failed:", error);
-    mapError.value = t("notifications.mapFailed");
-    appToast.error(null, mapError.value, {
+    mapError.value = "notifications.mapFailed";
+    appToast.error(null, t(mapError.value), {
       toastId: "activity-map-load-failed",
     });
   }

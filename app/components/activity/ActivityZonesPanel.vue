@@ -1,11 +1,11 @@
 <template>
-  <CollapsiblePanel title="Time in Zones" icon="mdi-chart-donut" full-width>
+  <CollapsiblePanel :title="$t('fields.zones')" icon="mdi-chart-donut" full-width>
     <div class="zones-columns">
       <div class="zones-col">
-        <h4>Power Zones</h4>
-        <div v-for="z in powerZoneTime" :key="z.name" class="zone-bar-row">
+        <h4>{{ $t("profile.powerZones") }}</h4>
+        <div v-for="(z, index) in powerZoneTime" :key="z.name" class="zone-bar-row">
           <span class="zone-dot" :style="{ background: z.color }" />
-          <span class="zone-name">{{ z.name }}</span>
+          <span class="zone-name">{{ $t(`powerZones.${index + 1}.name`) }}</span>
           <span class="zone-time"
             >{{ formatSeconds(z.seconds) }}
             <small>({{ z.percent }}%)</small></span
@@ -14,10 +14,10 @@
       </div>
 
       <div class="zones-col">
-        <h4>Heart Rate Zones</h4>
-        <div v-for="z in heartRateZoneTime" :key="z.name" class="zone-bar-row">
+        <h4>{{ $t("profile.heartRateZones") }}</h4>
+        <div v-for="(z, index) in heartRateZoneTime" :key="z.name" class="zone-bar-row">
           <span class="zone-dot" :style="{ background: z.color }" />
-          <span class="zone-name">{{ z.name }}</span>
+          <span class="zone-name">{{ $t(`hrZones.${index + 1}.name`) }}</span>
           <span class="zone-time"
             >{{ formatSeconds(z.seconds) }}
             <small>({{ z.percent }}%)</small></span

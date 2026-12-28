@@ -30,7 +30,7 @@
 
   "footer": {
     "tagline": "Track your power. Chase your records.",
-    "description": "Best Ride is a project made by Simone Fusar Bassini. A cyclist who takes care about his performance and wants that him and other riders can achieve their goals.",
+    "description": "Cyclist and developer Simone Fusar Bassini created Best Ride to help fellow riders reach their goals.",
 
     "navigate": "Navigate",
     "uploadActivity": "Upload Activity",
@@ -111,7 +111,7 @@
     "eyebrow": "Upload a .fit file or the .zip file that contains the .fit file",
 
     "dropzone": {
-      "dropFile": "Drop your .fit file here, or click to browse"
+      "dropFile": "Drop a .fit or .zip file here, or click to browse."
     },
 
     "analysis": {
@@ -120,7 +120,7 @@
     },
 
     "results": {
-      "activityAnalyzed": "Activity Analyzed!!!",
+      "activityAnalyzed": "Activity analyzed",
       "recordAchievements": "Here are the record achievements from this ride:"
     },
 
@@ -168,7 +168,7 @@
     "eyebrow": "Discover how to get the most out of Best Ride and analyze your cycling performance.",
 
     "intro": {
-      "title": "What is Best Ride",
+      "title": "What is Best Ride?",
       "text": "is a web application created by",
       "mobileText": "is a free web application created by Simone Fusar Bassini to offer you detailed cycling analytics centered around your personal records.",
       "highlight": "The goal is to provide advanced features — which are paid on competing applications — completely free of charge."
@@ -205,10 +205,10 @@
       },
       {
         "title": "Activity Upload (.FIT)",
-        "description": "This is the core feature of the application. Upload the .fit file exported from your bike computer or its companion app.",
+        "description": "Upload the .fit file exported by your bike computer or its app. You can also upload a .zip archive containing a single .fit file.",
         "infoBox": {
           "title": "Example for Bryton (Active App):",
-          "description": "Once saved in the app, share the file to Google Drive (or another cloud storage) as a .zip archive. Extract the zip file to obtain the .fit file to upload on Best Ride.",
+          "description": "In Bryton Active, share the activity as a .zip archive and save it to Google Drive. If it contains a single .fit file, upload the ZIP directly to Best Ride.",
           "note": "* We are working on automatic direct syncing, but this manual step is currently required."
         }
       },
@@ -455,5 +455,144 @@
         "text": "For questions about this Privacy Policy or requests regarding your personal data, contact us at:"
       }
     }
+  },
+  "fields": {
+    "firstName": "First name",
+    "lastName": "Last name",
+    "weight": "Weight",
+    "threshold": "Anaerobic threshold",
+    "distance": "Distance this year",
+    "hours": "Hours this year",
+    "user": "User",
+    "note": "Add a note…",
+    "add": "Add performance",
+    "curve": "Power curve",
+    "peak": "Peak",
+    "zones": "Time in zones",
+    "updated": "August 2026"
+  },
+  "categories": {
+    "short_power": "Short-duration power",
+    "mid_power": "Medium-duration power",
+    "long_power": "Long-duration power",
+    "short": "Short",
+    "mid": "Medium",
+    "long": "Long"
+  },
+  "metrics": {
+    "distance": "Longest Distance",
+    "duration": "Longest Duration",
+    "elevation_gain": "Biggest Elevation Gain",
+    "peak_power": "Peak Power",
+    "3s_power": "3 sec",
+    "5s_power": "5 sec",
+    "10s_power": "10 sec",
+    "20s_power": "20 sec",
+    "30s_power": "30 sec",
+    "1min_power": "1 min",
+    "2min_power": "2 min",
+    "3min_power": "3 min",
+    "5min_power": "5 min",
+    "8min_power": "8 min",
+    "10min_power": "10 min",
+    "12min_power": "12 min",
+    "15min_power": "15 min",
+    "20min_power": "20 min",
+    "30min_power": "30 min",
+    "60min_power": "60 min",
+    "max_heartrate": "Max Heart Rate",
+    "hr_5min": "Best 5min Heart Rate",
+    "hr_20min": "Best 20min Heart Rate",
+    "hr_1h": "Best 1h Heart Rate",
+    "kilojoules": "Most Kilojoules",
+    "max_cadence": "Max Cadence",
+    "max_speed": "Max Speed"
+  },
+  "powerLabels": {
+    "power_5s": "Neuromuscular Power (5s)",
+    "power_30s": "30s Power",
+    "power_1min": "Anaerobic Capacity (1min)",
+    "power_2min": "2min Power",
+    "power_5min": "VO2max Power (5min)",
+    "power_12min": "12min Power",
+    "power_20min": "20min Power",
+    "ftp": "Functional Threshold (FTP)"
+  },
+  "unitLabels": {
+    "time": "Time",
+    "speed": "Speed",
+    "power": "Power",
+    "distance": "Distance",
+    "other": "Other (custom unit)"
+  },
+  "tiers": {
+    "Sofa_Level": "Sofa Level",
+    "Easy_Ride_Cyclist": "Easy Ride Cyclist",
+    "Serious_Cyclist": "Serious Cyclist",
+    "Amapro": "Amapro",
+    "Continental": "Continental",
+    "Professional": "Professional",
+    "World_Tour": "World Tour"
+  },
+  "powerZones": {
+    "1": {
+      "name": "Zone 1 — Recovery",
+      "description": "Active recovery, very easy spinning"
+    },
+    "2": {
+      "name": "Zone 2 — Endurance",
+      "description": "All-day pace, aerobic base building"
+    },
+    "3": {
+      "name": "Zone 3 — Tempo",
+      "description": "Steady, moderately hard effort"
+    },
+    "4": {
+      "name": "Zone 4 — Threshold",
+      "description": "Right around your FTP"
+    },
+    "5": {
+      "name": "Zone 5 — VO2max",
+      "description": "Hard intervals, 3-8 min efforts"
+    },
+    "6": {
+      "name": "Zone 6 — Anaerobic",
+      "description": "Short, very hard efforts"
+    },
+    "7": {
+      "name": "Zone 7 — Neuromuscular",
+      "description": "Sprints, max effort"
+    }
+  },
+  "hrZones": {
+    "1": {
+      "name": "Zone 1 — Recovery",
+      "description": "Very light, active recovery"
+    },
+    "2": {
+      "name": "Zone 2 — Endurance",
+      "description": "Aerobic base, conversational pace"
+    },
+    "3": {
+      "name": "Zone 3 — Tempo",
+      "description": "Moderately hard, sustainable effort"
+    },
+    "4": {
+      "name": "Zone 4 — Threshold",
+      "description": "Around your anaerobic threshold"
+    },
+    "5": {
+      "name": "Zone 5 — Maximal",
+      "description": "Very hard, near-max effort"
+    }
+  },
+  "ftpMessages": {
+    "0": "You’ve just started cycling. Keep training and you’ll improve!",
+    "2": "You have a solid fitness base.",
+    "3": "You’re a good rider. Another {gap} W/kg and you’ll match Pogačar.",
+    "4": "Good level. You can still improve!",
+    "5": "You’re very strong!",
+    "6": "Are you a pro?",
+    "7": "Are you Pogi?"
   }
 }

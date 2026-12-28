@@ -29,7 +29,7 @@
               />
 
               <span class="record-label">
-                {{ r.label }}
+                {{ $t(`metrics.${r.metricKey}`) }}
               </span>
             </div>
 
@@ -82,13 +82,16 @@ const CATEGORY_ORDER = [
   "mid_power",
   "long_power",
   "heart_rate",
+  "other",
 ] as const;
+const { t } = useI18n();
 const CATEGORY_LABELS: Record<string, string> = {
-  general: "General",
-  short_power: "Short Power",
-  mid_power: "Mid Power",
-  long_power: "Long Power",
-  heart_rate: "Heart Rate",
+  general: "common.general",
+  other: "records.categories.other",
+  short_power: "categories.short_power",
+  mid_power: "categories.mid_power",
+  long_power: "categories.long_power",
+  heart_rate: "records.categories.heartRate",
 };
 
 const groupedRecords = computed(() => {
@@ -108,7 +111,7 @@ const groupedRecords = computed(() => {
       .map((m) => props.recordChecks.find((r) => r.metricKey === m.key))
       .filter((r): r is RecordCheck => !!r);
 
-    return { category, label: CATEGORY_LABELS[category]!, items };
+    return { category, label: t(CATEGORY_LABELS[category]!), items };
   }).filter((group) => group.items.length > 0);
 });
 </script>

@@ -20,16 +20,16 @@
     "upload": "Carica",
     "activity": "Ultima attività",
     "records": "Record",
-    "custom": "SoloTuoi",
+    "custom": "Record personalizzati",
     "profile": "Profilo",
-    "privacyPolicy": "Privacy Policy",
-    "logout": "Logout",
-    "login": "Login",
+    "privacyPolicy": "Informativa sulla privacy",
+    "logout": "Esci",
+    "login": "Accedi",
     "language": "Lingua"
   },
   "footer": {
     "tagline": "Registra i tuoi progressi. Insegui i tuoi record.",
-    "description": "Best Ride è un progetto di Simone Fusar Bassini. Fatto da un ciclista, per se stesso e che vuole che lui e gli altri ciclisti raggiungano i propri obiettivi.",
+    "description": "Best Ride è un progetto di Simone Fusar Bassini, ciclista e sviluppatore. Nasce per aiutare ogni ciclista a raggiungere i propri obiettivi.",
 
     "navigate": "Vai a",
     "uploadActivity": "Carica Attività",
@@ -41,16 +41,16 @@
     "account": "Account",
     "profile": "Profilo",
     "howItWorks": "Come Funziona",
-    "privacyPolicy": "Informativa sulla Privacy",
+    "privacyPolicy": "Informativa sulla privacy",
 
     "thisYear": "Quest'anno",
     "kmRidden": "km pedalati",
-    "hoursOnBike": "ore di fatica fatte",
+    "hoursOnBike": "Ore in bici",
 
     "upload": "Carica attività",
     "latest": "Ultima attività",
     "records": "Record",
-    "custom": "SoloTuoi"
+    "custom": "Record personalizzati"
   },
   "site-info": {
     "about": "Best Ride analizza le tue attività ciclistiche direttamente dai tuoi file .fit — nessun inserimento manuale di dati. Carica una pedalata e ottieni un'analisi immediata e dettagliata delle tue performance.",
@@ -58,20 +58,20 @@
     "steps": {
       "upload": {
         "title": "1. Caricamento",
-        "description": "Carica il file .fit su BestRide da qualsiasi computer o app per bici"
+        "description": "Carica il file .fit esportato dal ciclocomputer o dalla sua app, anche in formato .zip."
       },
       "analyze": {
         "title": "2. Analisi",
         "description": "Ottieni la tua curva di potenza completa, velocità, cadenza e analisi del battito cardiaco"
       },
       "records": {
-        "title": "3. Battiti i tuoi record",
+        "title": "3. Batti i tuoi record",
         "description": "Ogni pedalata viene confrontata con i tuoi migliori risultati, automaticamente"
       }
     },
 
     "features": {
-      "title": "Alcune delle Funzionalità",
+      "title": "Funzionalità principali",
       "powerCurve": "Analisi della Curva di Potenza",
       "personalRecords": "Record Personali",
       "trainingLoad": "Carico di Allenamento",
@@ -86,13 +86,13 @@
   },
 
   "dashboard": {
-    "greeting": "Bentornato, {name}",
+    "greeting": "Ciao, {name}",
     "loadingStats": "Caricamento delle tue statistiche...",
 
     "stats": {
-      "riddenThisYear": "Pedalato quest'anno",
-      "hoursOnBike": "ore di fatica fatte",
-      "currentFtpRatio": "W/kg attuale"
+      "riddenThisYear": "Distanza percorsa quest’anno",
+      "hoursOnBike": "Ore in bici",
+      "currentFtpRatio": "Rapporto potenza/peso"
     },
 
     "shortcuts": {
@@ -111,7 +111,7 @@
     "eyebrow": "Carica un file .fit o un file .zip contenente il file .fit",
 
     "dropzone": {
-      "dropFile": "Trascina il file. Oppure clicca per cercarlo nel tuo computer."
+      "dropFile": "Trascina qui un file .fit o .zip oppure fai clic per sceglierlo."
     },
 
     "analysis": {
@@ -120,7 +120,7 @@
     },
 
     "results": {
-      "activityAnalyzed": "Allenamento analizzato!!!",
+      "activityAnalyzed": "Attività analizzata",
       "recordAchievements": "Ecco i record:"
     },
 
@@ -158,18 +158,18 @@
     }
   },
   "activity-records-panel": {
-    "title": "Record della attività",
+    "title": "Record dell’attività",
     "noRecords": "Nessun record disponibile.",
     "allTime": "Di sempre",
     "previous": "Precedente"
   },
 
   "tutorial": {
-    "title": "Tutorial & Guida",
+    "title": "Guida a Best Ride",
     "eyebrow": "Scopri come sfruttare al massimo Best Ride e analizzare le tue prestazioni in bici.",
 
     "intro": {
-      "title": "Cosa è Best Ride",
+      "title": "Che cos’è Best Ride?",
       "text": "è un'applicazione web ideata da",
       "mobileText": "è un'applicazione web ideata da Simone Fusar Bassini per offrirti un'analisi completa sui tuoi allenamenti in bici, focalizzata sui record e gratuita.",
       "highlight": "L'obiettivo è offrire funzionalità avanzate — che su altre applicazioni concorrenti sono a pagamento — in maniera completamente gratuita."
@@ -196,37 +196,37 @@
         "description": "Registrandoti ci autorizzi a trattare alcune tue informazioni personali e private. In questo modo le tue analisi saranno più approfondite, accurate e complete."
       },
       {
-        "title": "Compilazione Profilo",
+        "title": "Completa il profilo",
         "description": "Ti chiediamo di inserire alcuni dati fondamentali, come FTP, peso, data di nascita e altre informazioni necessarie per calcolare correttamente le metriche delle tue attività."
       },
       {
-        "title": "Inserimento Record Pregressi",
+        "title": "Inserisci i record precedenti",
         "optional": true,
         "description": "Dalla pagina dei record, puoi inserire manualmente tutte le tue migliori performance storiche di potenza e non solo. Se preferisci non farlo, la piattaforma inizierà a tracciare automaticamente i tuoi record a partire dalla tua prima attività caricata."
       },
       {
         "title": "Caricamento Attività (.FIT)",
-        "description": "Questa è la parte principale dell'applicazione. Devi caricare il file in formato .fit fornito dal ciclocomputer o dalla sua app di supporto.",
+        "description": "Carica il file .fit esportato dal ciclocomputer o dalla sua app. Puoi anche caricare un archivio .zip contenente un solo file .fit.",
         "infoBox": {
           "title": "Esempio per Bryton (App Active):",
-          "description": "Una volta scaricata l'attività nell'app, condividi il percorso salvandolo su Google Drive (o altro storage) in formato .zip. Estrai il file zip per ottenere il file .fit da caricare su Best Ride.",
+          "description": "Dall’app Bryton Active, condividi l’attività come archivio .zip e salvalo su Google Drive. Se contiene un solo file .fit, puoi caricare direttamente lo ZIP su Best Ride.",
           "note": "* Stiamo lavorando per rendere l'importazione automatica e immediata, ma al momento è necessario questo passaggio manuale."
         }
       },
       {
-        "title": "Verifica Anteprima",
+        "title": "Controlla l’anteprima",
         "description": "Una volta completato il caricamento, visualizzerai le informazioni essenziali della singola attività, compresi i primi record eventualmente battuti."
       },
       {
-        "title": "Conferma & Elaborazione",
+        "title": "Conferma ed elaborazione",
         "description": "Conferma di voler salvare l'attività come tua ultima uscita per accedere immediatamente all'analisi approfondita e completa."
       },
       {
         "title": "Analisi Dettagliata",
-        "description": "Esplora i grafici, i tempi nei segmenti di potenza e i picchi raggiunti."
+        "description": "Esplora i grafici, il tempo trascorso nelle zone di potenza e i picchi raggiunti."
       },
       {
-        "title": "Condivisione Social & Coach",
+        "title": "Condividi con il tuo allenatore e sui social",
         "description": "Condividi facilmente le tue performance con il tuo preparatore atletico, con gli amici o crea la versione grafica pronta per i tuoi follower sui social network."
       },
       {
@@ -275,7 +275,7 @@
     "profileSaved": "Profilo aggiornato correttamente.",
     "privacyAccepted": "Consenso alla privacy salvato.",
     "profileCompleted": "Profilo completato correttamente.",
-    "trainingStressReset": "Stress allenamento azzerato. È iniziato un nuovo blocco.",
+    "trainingStressReset": "Stress da allenamento azzerato. È iniziato un nuovo blocco.",
     "recordCreated": "Prestazione aggiunta correttamente.",
     "recordUpdated": "Prestazione aggiornata correttamente.",
     "recordDeleted": "Prestazione eliminata.",
@@ -317,7 +317,7 @@
     "heartRateZones": "Zone di frequenza cardiaca"
   },
   "trainingStress": {
-    "title": "Stress allenamento",
+    "title": "Stress da allenamento",
     "description": "Carico totale accumulato dall'ultimo giorno di riposo o azzeramento.",
     "loadUnits": "unità di carico",
     "activities": "Attività nel blocco",
@@ -326,15 +326,15 @@
     "notStarted": "Non iniziato",
     "resetAction": "Azzera",
     "resetTitle": "Iniziare un nuovo blocco di allenamento?",
-    "resetText": "Questo segna un punto di riposo e azzera lo Stress allenamento accumulato. Le attività e i record non verranno eliminati.",
-    "confirmReset": "Azzera Stress allenamento",
-    "resetError": "Impossibile azzerare lo Stress allenamento"
+    "resetText": "Questo segna un punto di riposo e azzera lo Stress da allenamento accumulato. Le attività e i record non verranno eliminati.",
+    "confirmReset": "Azzera Stress da allenamento",
+    "resetError": "Impossibile azzerare lo Stress da allenamento"
   },
   "completeProfile": {
     "consent": {
       "title": "Prima di continuare",
       "intro": "Best Ride deve elaborare alcuni dati personali (peso, FTP, data di nascita e dati delle attività) per calcolare le metriche di allenamento e i record personali.",
-      "acceptPrefix": "Ho letto e accetto la",
+      "acceptPrefix": "Ho letto e accetto la seguente",
       "acceptSuffix": "e acconsento al trattamento dei miei dati personali come descritto.",
       "continue": "Accetta e continua"
     },
@@ -371,7 +371,7 @@
       "maxCadence": "Cadenza massima",
       "maxHeartRate": "Frequenza cardiaca massima",
       "avgTemperature": "Temperatura media",
-      "stress": "Stress allenamento",
+      "stress": "Stress da allenamento",
       "fatigue": "Fattore di intensità",
       "energy": "Energia",
       "calories": "Calorie"
@@ -465,13 +465,13 @@
     "noData": "Nessun dato disponibile"
   },
   "privacyPolicy": {
-    "title": "Informativa sulla Privacy",
+    "title": "Informativa sulla privacy",
     "lastUpdatedPrefix": "Ultimo aggiornamento",
 
     "sections": {
       "whoWeAre": {
         "title": "1. Chi siamo",
-        "text": "Best Ride (\"noi\", \"nostro\") è un'applicazione web per il tracciamento delle prestazioni ciclistiche creata da Simone Fusar Bassini, disponibile anche come Progressive Web App (PWA) installabile. Questa Informativa sulla Privacy spiega quali dati personali raccogliamo, perché li raccogliamo e come gli utenti possono gestire le proprie informazioni."
+        "text": "Best Ride (\"noi\", \"nostro\") è un'applicazione web per il tracciamento delle prestazioni ciclistiche creata da Simone Fusar Bassini, disponibile anche come Progressive Web App (PWA) installabile. Questa Informativa sulla privacy spiega quali dati personali raccogliamo, perché li raccogliamo e come gli utenti possono gestire le proprie informazioni."
       },
 
       "authentication": {
@@ -569,5 +569,144 @@
         "text": "Per domande su questa Informativa o per richieste relative ai tuoi dati personali, contattaci a:"
       }
     }
+  },
+  "fields": {
+    "firstName": "Nome",
+    "lastName": "Cognome",
+    "weight": "Peso",
+    "threshold": "Soglia anaerobica",
+    "distance": "Distanza percorsa quest’anno",
+    "hours": "Ore in bici quest’anno",
+    "user": "Utente",
+    "note": "Aggiungi una nota…",
+    "add": "Aggiungi prestazione",
+    "curve": "Curva di potenza",
+    "peak": "Picco",
+    "zones": "Tempo nelle zone",
+    "updated": "Agosto 2026"
+  },
+  "categories": {
+    "short_power": "Potenza di breve durata",
+    "mid_power": "Potenza di media durata",
+    "long_power": "Potenza di lunga durata",
+    "short": "Breve",
+    "mid": "Media",
+    "long": "Lunga"
+  },
+  "metrics": {
+    "distance": "Distanza massima",
+    "duration": "Durata massima",
+    "elevation_gain": "Dislivello positivo massimo",
+    "peak_power": "Potenza di picco",
+    "3s_power": "3 sec",
+    "5s_power": "5 sec",
+    "10s_power": "10 sec",
+    "20s_power": "20 sec",
+    "30s_power": "30 sec",
+    "1min_power": "1 min",
+    "2min_power": "2 min",
+    "3min_power": "3 min",
+    "5min_power": "5 min",
+    "8min_power": "8 min",
+    "10min_power": "10 min",
+    "12min_power": "12 min",
+    "15min_power": "15 min",
+    "20min_power": "20 min",
+    "30min_power": "30 min",
+    "60min_power": "60 min",
+    "max_heartrate": "Frequenza cardiaca massima",
+    "hr_5min": "Migliore FC media su 5 min",
+    "hr_20min": "Migliore FC media su 20 min",
+    "hr_1h": "Migliore FC media su 1 h",
+    "kilojoules": "Lavoro massimo",
+    "max_cadence": "Cadenza massima",
+    "max_speed": "Velocità massima"
+  },
+  "powerLabels": {
+    "power_5s": "Potenza neuromuscolare (5 s)",
+    "power_30s": "Potenza su 30 s",
+    "power_1min": "Capacità anaerobica (1 min)",
+    "power_2min": "Potenza su 2 min",
+    "power_5min": "Potenza al VO₂max (5 min)",
+    "power_12min": "Potenza su 12 min",
+    "power_20min": "Potenza su 20 min",
+    "ftp": "Potenza di soglia funzionale (FTP)"
+  },
+  "unitLabels": {
+    "time": "Tempo",
+    "speed": "Velocità",
+    "power": "Potenza",
+    "distance": "Distanza",
+    "other": "Altro (unità personalizzata)"
+  },
+  "tiers": {
+    "Sofa_Level": "Da divano",
+    "Easy_Ride_Cyclist": "Ciclista occasionale",
+    "Serious_Cyclist": "Ciclista esperto",
+    "Amapro": "Amatore agonista",
+    "Continental": "Continental",
+    "Professional": "Professionista",
+    "World_Tour": "World Tour"
+  },
+  "powerZones": {
+    "1": {
+      "name": "Zona 1 — Recupero",
+      "description": "Recupero attivo, pedalata molto leggera"
+    },
+    "2": {
+      "name": "Zona 2 — Resistenza",
+      "description": "Ritmo sostenibile tutto il giorno per sviluppare la base aerobica"
+    },
+    "3": {
+      "name": "Zona 3 — Ritmo medio",
+      "description": "Sforzo costante di intensità moderata"
+    },
+    "4": {
+      "name": "Zona 4 — Soglia",
+      "description": "Intensità vicina alla tua FTP"
+    },
+    "5": {
+      "name": "Zona 5 — VO₂max",
+      "description": "Intervalli intensi da 3 a 8 minuti"
+    },
+    "6": {
+      "name": "Zona 6 — Anaerobica",
+      "description": "Sforzi brevi e molto intensi"
+    },
+    "7": {
+      "name": "Zona 7 — Neuromuscolare",
+      "description": "Sprint alla massima intensità"
+    }
+  },
+  "hrZones": {
+    "1": {
+      "name": "Zona 1 — Recupero",
+      "description": "Recupero attivo a intensità molto bassa"
+    },
+    "2": {
+      "name": "Zona 2 — Resistenza",
+      "description": "Ritmo che permette di conversare, per sviluppare la base aerobica"
+    },
+    "3": {
+      "name": "Zona 3 — Ritmo medio",
+      "description": "Sforzo sostenuto ma gestibile"
+    },
+    "4": {
+      "name": "Zona 4 — Soglia",
+      "description": "Intensità vicina alla soglia anaerobica"
+    },
+    "5": {
+      "name": "Zona 5 — Massimale",
+      "description": "Sforzo molto intenso, quasi massimale"
+    }
+  },
+  "ftpMessages": {
+    "0": "Hai appena iniziato a pedalare. Continua ad allenarti e migliorerai!",
+    "2": "Hai una buona base di allenamento.",
+    "3": "Sei già a un buon livello. Ti mancano {gap} W/kg per raggiungere Pogačar.",
+    "4": "Ottimo livello, puoi ancora migliorare!",
+    "5": "Sei davvero forte!",
+    "6": "Pedali da professionista!",
+    "7": "Sei Pogi?"
   }
 }

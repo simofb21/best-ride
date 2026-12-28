@@ -38,12 +38,12 @@ export default defineNuxtConfig({
       {
         code: "en",
         name: "English",
-        file: "en.json",
+        files: ["en.json", "vuetify-en.ts"],
       },
       {
         code: "it",
         name: "Italiano",
-        file: "it.json",
+        files: ["it.json", "vuetify-it.ts"],
       },
     ],
 

@@ -1,7 +1,7 @@
 <template>
   <div class="dashboard">
     <p class="greeting">
-      {{ $t("dashboard.greeting", { name: user?.firstName }) }}
+      {{ $t("dashboard.greeting", { name: user?.firstName || t("fields.user") }) }}
     </p>
 
     <div v-if="loading" class="state-message">
@@ -30,7 +30,7 @@
 
         <div class="stat-card accent" v-if="wkg">
           <span class="stat-value">
-            {{ wkg.toFixed(2) }}<small>W/kg</small>
+            {{ wkg.toLocaleString($i18n.locale, { minimumFractionDigits: 2, maximumFractionDigits: 2 }) }}<small>W/kg</small>
           </span>
           <span class="stat-label">
             {{ $t("dashboard.stats.currentFtpRatio") }}
@@ -104,10 +104,7 @@ const wkg = computed(() => {
   return stats.value.ftp / stats.value.weightKg;
 });
 
-const ftpMessage = computed(() => {
-  if (wkg.value == null) return "";
-  return getFtpMessage(wkg.value);
-});
+const ftpMessage = useFtpMessage(wkg);
 </script>
 
 <style scoped>

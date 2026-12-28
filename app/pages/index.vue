@@ -1,6 +1,6 @@
 <template>
   <main class="home-page">
-    <img src="/logo.png" alt="Best Ride Logo" class="logo" />
+    <img src="/logo.png" alt="Best Ride" class="logo" />
     <h1>Best Ride</h1>
     <p class="tagline">{{ $t("home.tagline") }}</p>
 
@@ -58,8 +58,9 @@ import SiteInfo from "~/components/homeComponents/site-info.vue";
 const { loggedIn } = useUserSession();
 import { onMounted } from "vue";
 
+useHead({ title: "Home - Best Ride" });
+
 onMounted(() => {
-  document.title = "Home - Best Ride";
   if (loggedIn.value && sessionStorage.getItem("rideShare")) void navigateTo("/upload");
 });
 </script>

@@ -20,23 +20,23 @@
           </p>
 
           <label class="confirm-input-label">
-            {{ $t("deleteAccount.typeDelete") }} <strong>DELETE</strong>
+            {{ $t("deleteAccount.typeDelete") }} <strong>{{ confirmationWord }}</strong>
             <input
               v-model="confirmText"
               type="text"
               class="confirm-input"
-              placeholder="DELETE"
+              :placeholder="confirmationWord"
             />
           </label>
 
-          <p v-if="error" class="error-text">{{ error }}</p>
+          <p v-if="error" class="error-text">{{ t(error) }}</p>
         </v-card-text>
         <v-card-actions>
           <v-spacer />
           <v-btn variant="text" @click="closeDialog">{{ $t("common.cancel") }}</v-btn>
           <v-btn
             color="error"
-            :disabled="confirmText !== 'DELETE' || loading"
+            :disabled="confirmText !== confirmationWord || loading"
             @click="performDelete"
           >
             {{ loading ? $t("deleteAccount.deleting") : $t("deleteAccount.permanently") }}
@@ -55,6 +55,7 @@ const error = ref("");
 
 const { clear } = useUserSession();
 const { t } = useI18n();
+const confirmationWord = computed(() => t("common.delete").toUpperCase());
 const appToast = useAppToast();
 
 function openDeleteDialog() {
@@ -71,7 +72,7 @@ function closeDialog() {
 }
 
 async function performDelete() {
-  if (confirmText.value !== "DELETE") return;
+  if (confirmText.value !== confirmationWord.value) return;
 
   loading.value = true;
   error.value = "";
@@ -84,8 +85,8 @@ async function performDelete() {
     await clear(); // pulisce anche lo stato di sessione lato client
     await navigateTo("/");
   } catch (err: any) {
-    const fallback = t("notifications.genericError");
-    error.value = fallback;
+    error.value = "notifications.genericError";
+    const fallback = t(error.value);
     appToast.error(err, fallback, { toastId: "account-delete-failed" });
     loading.value = false;
   }

@@ -191,10 +191,11 @@
 </template>
 
 <script setup lang="ts">
-const lastUpdated = "August 2026";
+const { t } = useI18n();
+const lastUpdated = computed(() => t("fields.updated"));
 
 useHead({
-  title: computed(() => `${$t("privacyPolicy.title")} - Best Ride`),
+  title: computed(() => `${t("privacyPolicy.title")} - Best Ride`),
 });
 </script>
 

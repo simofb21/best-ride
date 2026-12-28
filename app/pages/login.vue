@@ -38,8 +38,9 @@ const errorMessage = computed(() => {
   return "";
 });
 
+useHead(() => ({ title: `${t("navbar.login")} - Best Ride` }));
+
 onMounted(() => {
-  document.title = "Login - Best Ride";
   if (errorMessage.value) {
     appToast.error(errorMessage.value, errorMessage.value, {
       toastId: "oauth-login-failed",

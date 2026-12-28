@@ -1,7 +1,7 @@
 <template>
   <div class="card full-width">
     <div class="card-header">
-      <h2>Personal info</h2>
+      <h2>{{ $t("profile.personalInfo") }}</h2>
       <v-btn
         v-if="!isEditing"
         icon="mdi-pencil-outline"
@@ -22,7 +22,7 @@
 
     <!-- First Name -->
     <div class="info-row">
-      <span>First name</span>
+      <span>{{ $t("fields.firstName") }}</span>
       <strong v-if="!isEditing">{{ profile.firstName }}</strong>
       <v-text-field
         v-else
@@ -36,7 +36,7 @@
 
     <!-- Last Name -->
     <div class="info-row">
-      <span>Last name</span>
+      <span>{{ $t("fields.lastName") }}</span>
       <strong v-if="!isEditing">{{ profile.lastName }}</strong>
       <v-text-field
         v-else
@@ -50,7 +50,7 @@
 
     <!-- Weight -->
     <div class="info-row">
-      <span>Weight</span>
+      <span>{{ $t("fields.weight") }}</span>
       <strong v-if="!isEditing">
         {{ profile.weightKg }} <small>kg</small>
       </strong>
@@ -69,10 +69,10 @@
 
     <!-- Sex -->
     <div class="info-row">
-      <span>Sex</span>
+      <span>{{ $t("completeProfile.form.sex") }}</span>
       <strong v-if="!isEditing">
         {{
-          profile.sex === "M" ? "Male" : profile.sex === "F" ? "Female" : "—"
+          profile.sex === "M" ? t("completeProfile.form.male") : profile.sex === "F" ? t("completeProfile.form.female") : "—"
         }}
       </strong>
       <v-select
@@ -90,11 +90,11 @@
 
     <!-- Date of Birth -->
     <div class="info-row">
-      <span>Date of Birth</span>
+      <span>{{ $t("completeProfile.form.birthDate") }}</span>
       <strong v-if="!isEditing">
         {{
           profile.dateOfBirth
-            ? new Date(profile.dateOfBirth).toLocaleDateString()
+            ? new Date(profile.dateOfBirth).toLocaleDateString(locale.value, { timeZone: "UTC" })
             : "—"
         }}
       </strong>
@@ -138,7 +138,7 @@
 
     <!-- Anaerobic Threshold -->
     <div class="info-row">
-      <span>Anaerobic Threshold</span>
+      <span>{{ $t("fields.threshold") }}</span>
       <strong v-if="!isEditing">
         {{ profile.anaerobicThreshold }} <small>bpm</small>
       </strong>
@@ -156,12 +156,12 @@
 
     <!-- Readonly Stats -->
     <div class="info-row">
-      <span>Distance this year</span>
+      <span>{{ $t("fields.distance") }}</span>
       <strong>{{ profile.yearlyDistanceKm }} <small>km</small></strong>
     </div>
 
     <div class="info-row">
-      <span>Hours this year</span>
+      <span>{{ $t("fields.hours") }}</span>
       <strong>{{ profile.yearlyHours }} <small>h</small></strong>
     </div>
   </div>
@@ -197,11 +197,12 @@ const emit = defineEmits<{
 const isEditing = ref(false);
 
 // Opzioni per la selezione del sesso
-const sexOptions = [
-  { title: "Prefer not to say", value: null },
-  { title: "Male", value: "M" },
-  { title: "Female", value: "F" },
-];
+const { t, locale } = useI18n();
+const sexOptions = computed(() => [
+  { title: t("completeProfile.form.unspecified"), value: null },
+  { title: t("completeProfile.form.male"), value: "M" },
+  { title: t("completeProfile.form.female"), value: "F" },
+]);
 
 const draft = reactive({
   firstName: "",
@@ -235,7 +236,7 @@ const formattedDateOfBirth = computed(() => {
   const d = new Date(draft.dateOfBirth);
   if (isNaN(d.getTime())) return "";
 
-  return d.toLocaleDateString("it-IT", {
+  return d.toLocaleDateString(locale.value, {
     day: "2-digit",
     month: "2-digit",
     year: "numeric",

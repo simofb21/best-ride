@@ -16,7 +16,7 @@
           </span>
         </label>
 
-        <p v-if="error" class="error">{{ error }}</p>
+        <p v-if="error" class="error">{{ t(error) }}</p>
 
         <button :disabled="!privacyAccepted || loading" @click="acceptPrivacy">
           {{ loading ? $t("common.saving") : $t("completeProfile.consent.continue") }}
@@ -68,7 +68,7 @@
               step="0.1"
             />
           </label>
-          <p v-if="error" class="error">{{ error }}</p>
+          <p v-if="error" class="error">{{ t(error) }}</p>
 
           <button type="submit" :disabled="loading">
             {{ loading ? $t("common.saving") : $t("completeProfile.form.finish") }}
@@ -90,9 +90,7 @@ const { t } = useI18n();
 const appToast = useAppToast();
 import { onMounted } from "vue";
 
-onMounted(() => {
-  document.title = "Complete Profile - Best Ride";
-});
+useHead(() => ({ title: `${t("completeProfile.form.title")} - Best Ride` }));
 const profile = ref({
   weightKg: null as number | null,
   ftp: null as number | null,
@@ -108,8 +106,8 @@ onMounted(async () => {
     const status = await $fetch("/api/profile/consent-status");
     consentGiven.value = status.hasAccepted;
   } catch (err: any) {
-    const fallback = t("notifications.consentStatusFailed");
-    error.value = fallback;
+    error.value = "notifications.consentStatusFailed";
+    const fallback = t(error.value);
     appToast.error(err, fallback, { toastId: "consent-status-failed" });
   }
 });
@@ -127,8 +125,8 @@ async function acceptPrivacy() {
       toastId: "privacy-accepted",
     });
   } catch (err: any) {
-    const fallback = t("notifications.genericError");
-    error.value = fallback;
+    error.value = "notifications.genericError";
+    const fallback = t(error.value);
     appToast.error(err, fallback, { toastId: "privacy-accept-failed" });
   } finally {
     loading.value = false;
@@ -149,8 +147,8 @@ async function saveProfile() {
     });
     await navigateTo("/");
   } catch (err: any) {
-    const fallback = t("notifications.genericError");
-    error.value = fallback;
+    error.value = "notifications.genericError";
+    const fallback = t(error.value);
     appToast.error(err, fallback, { toastId: "profile-completion-failed" });
   } finally {
     loading.value = false;

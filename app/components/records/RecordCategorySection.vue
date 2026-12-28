@@ -38,7 +38,7 @@
         <RecordCard
           v-for="metric in activeMetrics"
           :key="metric.key"
-          :label="metric.label"
+          :label="$t(`metrics.${metric.key}`)"
           :unit="metric.unit"
           :entries="records[metric.key] || []"
           :deletable="false"
@@ -97,7 +97,7 @@ watch(
   () => props.subcategories,
   (newSub) => {
     if (newSub && newSub.length > 0) {
-      activeSubcategory.value = newSub[0];
+      activeSubcategory.value = newSub.find(sub => sub.key === activeSubcategory.value?.key) ?? newSub[0]!;
     }
   },
   { immediate: true },

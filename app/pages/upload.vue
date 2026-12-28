@@ -229,7 +229,8 @@ const selectedFile = ref<File | null>(null);
 const result = ref<any>(null);
 const loading = ref(false);
 const confirming = ref(false);
-const error = ref("");
+const errorKey = ref("");
+const error = computed(() => errorKey.value ? t(errorKey.value, { size: MAX_SIZE_MB }) : "");
 const isDragOver = ref(false);
 const fileInput = ref<HTMLInputElement | null>(null);
 const activityName = ref("");
@@ -272,8 +273,14 @@ function defaultActivityName(activityDate: unknown): string {
   return t("upload.feedback.defaultName", { date: formattedDate });
 }
 
+// Follow the selected language until the rider edits the suggested name.
+const suggestedName = computed(() => defaultActivityName(result.value?.activity?.activityDate));
+watch(suggestedName, (next, previous) => {
+  if (result.value && activityName.value === previous) activityName.value = next;
+});
+
 function setFile(file: File | null) {
-  error.value = "";
+  errorKey.value = "";
 
   if (!file) {
     selectedFile.value = null;
@@ -282,7 +289,7 @@ function setFile(file: File | null) {
 
   const name = file.name.toLowerCase();
   if (!name.endsWith(".fit") && !name.endsWith(".zip")) {
-    error.value = t("upload.errors.invalidType");
+    errorKey.value = "upload.errors.invalidType";
     appToast.error(error.value, error.value, {
       toastId: "upload-invalid-file-type",
     });
@@ -290,7 +297,7 @@ function setFile(file: File | null) {
   }
 
   if (file.size > MAX_SIZE_MB * 1024 * 1024) {
-    error.value = t("upload.errors.tooLarge", { size: MAX_SIZE_MB });
+    errorKey.value = "upload.errors.tooLarge";
     appToast.error(error.value, error.value, {
       toastId: "upload-file-too-large",
     });
@@ -307,8 +314,8 @@ onMounted(async () => {
   if (!id) return;
   sessionStorage.removeItem("rideShare");
   if (id === "invalid" || id === "large") {
-    error.value = id === "invalid" ? t("upload.errors.invalidType") :
-      t("upload.errors.tooLarge", { size: MAX_SIZE_MB });
+    errorKey.value = id === "invalid" ? "upload.errors.invalidType" :
+      "upload.errors.tooLarge";
     return;
   }
   try {
@@ -321,7 +328,7 @@ onMounted(async () => {
     const name = decodeURIComponent(response.headers.get("X-Filename") || "");
     setFile(new File([await response.blob()], name));
   } catch {
-    error.value = t("upload.shareFailed");
+    errorKey.value = "upload.shareFailed";
   }
 });
 
@@ -354,7 +361,7 @@ function resetUpload() {
   selectedFile.value = null;
   result.value = null;
   resetActivityFeedback();
-  error.value = "";
+  errorKey.value = "";
   if (fileInput.value) fileInput.value.value = "";
   if (hadUpload) {
     appToast.info(t("notifications.uploadDiscarded"), {
@@ -373,7 +380,7 @@ async function uploadFile() {
   }
 
   loading.value = true;
-  error.value = "";
+  errorKey.value = "";
 
   const formData = new FormData();
   formData.append("file", selectedFile.value);
@@ -394,7 +401,7 @@ async function uploadFile() {
     });
   } catch (err: any) {
     const fallback = t("upload.errors.analysis");
-    error.value = fallback;
+    errorKey.value = "upload.errors.analysis";
     appToast.error(err, fallback, {
       toastId: "upload-analysis-failed",
     });
@@ -422,7 +429,7 @@ async function confirmSaveActivity() {
   }
 
   confirming.value = true;
-  error.value = "";
+  errorKey.value = "";
 
   let response: {
     activityId?: string | number;
@@ -459,9 +466,9 @@ async function confirmSaveActivity() {
       err?.statusCode === 409 ||
       err?.status === 409 ||
       err?.response?.status === 409;
-    error.value = isConflict
-      ? t("upload.errors.confirmationConflict")
-      : t("common.saveError");
+    errorKey.value = isConflict
+      ? "upload.errors.confirmationConflict"
+      : "common.saveError";
     if (isConflict) {
       appToast.warning(t("notifications.activityAlreadySaved"), {
         toastId: "upload-activity-save-conflict",
@@ -485,7 +492,7 @@ async function confirmSaveActivity() {
         : "/activity-info",
     );
   } catch (navigationError) {
-    error.value = t("notifications.navigationFailed");
+    errorKey.value = "notifications.navigationFailed";
     appToast.error(navigationError, error.value, {
       toastId: "upload-activity-navigation-failed",
     });

@@ -1,6 +1,6 @@
 <template>
-  <CollapsiblePanel title="Power curve" icon="mdi-chart-bell-curve" full-width>
-    <p class="card-subtitle">Best average power by duration</p>
+  <CollapsiblePanel :title="$t('fields.curve')" icon="mdi-chart-bell-curve" full-width>
+    <p class="card-subtitle">{{ $t("activityComponents.powerCurve") }}</p>
 
     <svg class="curve-chart" viewBox="0 0 900 260" preserveAspectRatio="none">
       <line
@@ -36,7 +36,7 @@
           class="curve-label"
         >
           <strong>{{ point.watts }}W</strong>
-          <small>{{ point.label }}</small>
+          <small>{{ point.key === 'peak_power' ? $t('fields.peak') : point.label }}</small>
         </span>
       </div>
     </div>

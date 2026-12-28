@@ -2,7 +2,7 @@
   <div class="profile-page">
     <h1 class="page-title">{{ $t("profile.title") }}</h1>
 
-    <p v-if="errorMessage" class="error-banner">{{ errorMessage }}</p>
+    <p v-if="errorMessage" class="error-banner">{{ t(errorMessage) }}</p>
     <div v-if="loading" class="state-message">{{ $t("common.loading") }}</div>
 
     <div v-else-if="profile" class="profile-container">
@@ -158,8 +158,8 @@ onMounted(async () => {
   try {
     profile.value = await $fetch("/api/profile");
   } catch (err: any) {
-    const fallback = t("notifications.loadProfileFailed");
-    errorMessage.value = fallback;
+    errorMessage.value = "notifications.loadProfileFailed";
+    const fallback = t(errorMessage.value);
     appToast.error(err, fallback, { toastId: "profile-load-failed" });
   } finally {
     loading.value = false;
@@ -180,8 +180,8 @@ async function handleProfileSave(draftData: Partial<ProfileData>) {
       toastId: "profile-saved",
     });
   } catch (err: any) {
-    const fallback = t("notifications.genericError");
-    errorMessage.value = fallback;
+    errorMessage.value = "notifications.genericError";
+    const fallback = t(errorMessage.value);
     appToast.error(err, fallback, { toastId: "profile-save-failed" });
   }
 }

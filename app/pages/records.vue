@@ -3,7 +3,7 @@
     <h1>{{ $t("records.title") }}</h1>
     <p class="eyebrow">{{ $t("records.eyebrow") }}</p>
 
-    <p v-if="errorMessage" class="error-banner">{{ errorMessage }}</p>
+    <p v-if="errorMessage" class="error-banner">{{ t(errorMessage) }}</p>
 
     <RecordCategorySection
       :title="$t('common.general')"
@@ -45,7 +45,7 @@
     <v-dialog v-model="showAddDialog" max-width="360">
       <v-card>
         <v-card-title
-          >New performance — {{ metricLabel(addingMetric) }}</v-card-title
+          >{{ $t("records.newPerformance", { metric: metricLabel(addingMetric) }) }}</v-card-title
         >
         <v-card-text class="dialog-form">
           <label>
@@ -104,8 +104,8 @@ const records = ref<Record<string, any[]>>({});
 const errorMessage = ref("");
 
 function reportError(error: unknown, fallbackKey: string, toastId: string) {
-  const fallback = t(fallbackKey);
-  errorMessage.value = fallback;
+  errorMessage.value = fallbackKey;
+  const fallback = t(errorMessage.value);
   appToast.error(error, fallback, { toastId });
 }
 
@@ -113,9 +113,7 @@ function warnRequiredFields(toastId: string) {
   appToast.warning(t("notifications.requiredFields"), { toastId });
 }
 
-onMounted(() => {
-  document.title = "My Records - Best Ride";
-});
+useHead(() => ({ title: `${t("records.title")} - Best Ride` }));
 const metricsByCategory = computed(() => {
   const grouped: Record<string, typeof RECORD_METRICS> = {};
   for (const cat of ["general", "heart_rate", "other"] as const) {
@@ -127,23 +125,23 @@ const metricsByCategory = computed(() => {
 const powerSubcategories = computed(() => [
   {
     key: "short_power",
-    label: "Short",
+    label: t("categories.short"),
     metrics: RECORD_METRICS.filter((m) => m.category === "short_power"),
   },
   {
     key: "mid_power",
-    label: "Mid",
+    label: t("categories.mid"),
     metrics: RECORD_METRICS.filter((m) => m.category === "mid_power"),
   },
   {
     key: "long_power",
-    label: "Long",
+    label: t("categories.long"),
     metrics: RECORD_METRICS.filter((m) => m.category === "long_power"),
   },
 ]);
 
 function metricLabel(key: string | null) {
-  return RECORD_METRICS.find((m) => m.key === key)?.label ?? key ?? "";
+  return key ? t(`metrics.${key}`) : "";
 }
 function metricUnit(key: string | null) {
   return RECORD_METRICS.find((m) => m.key === key)?.unit ?? "";

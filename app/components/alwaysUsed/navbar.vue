@@ -83,7 +83,7 @@
     <ClientOnly>
       <v-menu>
         <template #activator="{ props }">
-          <v-btn v-bind="props" variant="text" class="language-btn">
+          <v-btn v-bind="props" variant="text" class="language-btn" :aria-label="t('navbar.language')">
             {{ currentLanguage.flag }}
             {{ currentLanguage.code.toUpperCase() }}
           </v-btn>
@@ -120,7 +120,7 @@
     <div class="d-none d-lg-flex align-center">
       <template v-if="loggedIn">
         <span class="user-name">
-          {{ user?.firstName || "User" }}
+          {{ user?.firstName || $t("fields.user") }}
         </span>
 
         <v-btn

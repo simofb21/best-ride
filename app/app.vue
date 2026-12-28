@@ -17,4 +17,6 @@
 <script setup lang="ts">
 import Navbar from "~/components/alwaysUsed/navbar.vue";
 import Footer from "~/components/alwaysUsed/footer.vue";
+const { locale } = useI18n();
+useHead(() => ({ htmlAttrs: { lang: locale.value } }));
 </script>

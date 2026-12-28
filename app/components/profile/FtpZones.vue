@@ -1,23 +1,23 @@
 <template>
   <div class="zones-card">
     <div class="zones-header">
-      <h3>Power Zones</h3>
+      <h3>{{ $t("profile.powerZones") }}</h3>
       <span class="reference-value"> FTP: {{ ftp }}<small>W</small> </span>
     </div>
 
     <div class="zones-list">
       <div
-        v-for="zone in zones"
+        v-for="(zone, index) in zones"
         :key="zone.name"
         class="zone-row"
         :style="{ '--zone-color': zone.color }"
       >
         <div class="zone-badge">
           <span class="zone-dot" />
-          <span class="zone-name">{{ zone.name }}</span>
+          <span class="zone-name">{{ $t(`powerZones.${index + 1}.name`) }}</span>
         </div>
 
-        <span class="zone-description">{{ zone.description }}</span>
+        <span class="zone-description">{{ $t(`powerZones.${index + 1}.description`) }}</span>
 
         <span class="zone-range">
           {{ zone.minValue }}{{ zone.maxValue ? `–${zone.maxValue}` : "+"

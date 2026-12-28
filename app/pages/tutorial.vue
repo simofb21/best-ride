@@ -221,6 +221,8 @@
 </template>
 
 <script setup lang="ts">
+const { t } = useI18n();
+useHead(() => ({ title: `${t("tutorial.title")} - Best Ride` }));
 const activeSection = ref<string | null>("intro");
 
 function toggleSection(section: string) {

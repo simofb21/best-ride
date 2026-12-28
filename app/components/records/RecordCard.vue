@@ -77,7 +77,7 @@
           <input
             type="text"
             class="description-input"
-            placeholder="Add a note..."
+            :placeholder="$t('fields.note')"
             v-model="draft.description"
           />
         </template>
@@ -114,13 +114,14 @@
 
       <button class="add-btn" @click="$emit('add-entry', unit)">
         <v-icon icon="mdi-plus" size="16" />
-        Add performance
+        {{ $t("fields.add") }}
       </button>
     </div>
   </div>
 </template>
 
 <script setup lang="ts">
+const { locale } = useI18n();
 import { ref, reactive } from "vue";
 
 interface RecordEntry {
@@ -169,7 +170,7 @@ function medalColor(index: number): string {
 
 function formatDateDisplay(date: string) {
   if (!date) return "";
-  return new Date(date).toLocaleDateString();
+  return new Date(date).toLocaleDateString(locale.value, { timeZone: "UTC" });
 }
 
 function formatDateForInput(date: string) {

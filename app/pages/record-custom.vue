@@ -4,7 +4,7 @@
     <h1>{{ $t("customRecords.title") }}</h1>
     <p class="eyebrow">{{ $t("customRecords.eyebrow") }}</p>
 
-    <p v-if="errorMessage" class="error-banner">{{ errorMessage }}</p>
+    <p v-if="errorMessage" class="error-banner">{{ t(errorMessage) }}</p>
 
     <button class="create-btn" @click="openCreateForm">
       <v-icon icon="mdi-plus" size="16" />
@@ -50,7 +50,7 @@
                 :key="opt.value"
                 :value="opt.value"
               >
-                {{ opt.label }}
+                {{ $t(`unitLabels.${opt.value}`) }}
               </option>
             </select>
           </label>
@@ -151,9 +151,7 @@ import { onMounted } from "vue";
 const { t } = useI18n();
 const appToast = useAppToast();
 
-onMounted(() => {
-  document.title = "Custom Records - Best Ride";
-});
+useHead(() => ({ title: `${t("customRecords.title")} - Best Ride` }));
 definePageMeta({ middleware: "auth" });
 
 interface CustomRecordEntry {
@@ -174,14 +172,14 @@ const customRecords = ref<CustomRecordItem[]>([]);
 const errorMessage = ref("");
 
 function reportError(error: unknown, fallbackKey: string, toastId: string) {
-  const fallback = t(fallbackKey);
-  errorMessage.value = fallback;
+  errorMessage.value = fallbackKey;
+  const fallback = t(errorMessage.value);
   appToast.error(error, fallback, { toastId });
 }
 
 function warnRequiredFields(toastId: string) {
-  const message = t("notifications.requiredFields");
-  errorMessage.value = message;
+  errorMessage.value = "notifications.requiredFields";
+  const message = t(errorMessage.value);
   appToast.warning(message, { toastId });
 }
 
@@ -262,8 +260,8 @@ async function submitNewRecord() {
     newRecord.value.unitType === "other" &&
     !newRecord.value.customUnit.trim()
   ) {
-    const message = t("notifications.customUnitRequired");
-    errorMessage.value = message;
+    errorMessage.value = "notifications.customUnitRequired";
+    const message = t(errorMessage.value);
     appToast.warning(message, { toastId: "custom-unit-required" });
     return;
   }

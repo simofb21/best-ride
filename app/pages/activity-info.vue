@@ -5,7 +5,7 @@
 
     <div v-if="loading" class="state-message">{{ $t("common.loading") }}</div>
     <div v-else-if="loadError" class="empty-state">
-      <p>{{ loadError }}</p>
+      <p>{{ t(loadError) }}</p>
       <NuxtLink to="/upload" class="cta-btn">
         {{ $t("activity.upload") }}
       </NuxtLink>
@@ -95,10 +95,10 @@ onMounted(async () => {
       error?.response?.status ??
       error?.response?.statusCode;
     if (status === 404) {
-      loadError.value = t("activity.notFound");
+      loadError.value = "activity.notFound";
     } else {
-      loadError.value = t("notifications.loadActivityFailed");
-      appToast.error(error, loadError.value, {
+      loadError.value = "notifications.loadActivityFailed";
+      appToast.error(error, t(loadError.value), {
         toastId: "activity-load-failed",
       });
     }

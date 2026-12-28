@@ -1,7 +1,7 @@
 <template>
   <div class="power-profile">
-    <div v-if="loading" class="state-message">Loading power profile...</div>
-    <div v-else-if="error" class="state-message error">{{ error }}</div>
+    <div v-if="loading" class="state-message">{{ $t("profileComponents.loadingPowerProfile") }}</div>
+    <div v-else-if="error" class="state-message error">{{ t(error) }}</div>
 
     <template v-else-if="data">
       <div class="power-profile-layout">
@@ -9,12 +9,12 @@
         <div class="legend">
           <div v-for="item in data.profile" :key="item.key" class="legend-row">
             <span class="legend-label"
-              >{{ item.shortLabel }} — {{ item.label }}</span
+              >{{ item.shortLabel }} — {{ t(`powerLabels.${item.key}`) }}</span
             >
             <span v-if="item.hasData" class="legend-value">
-              {{ item.wkg }} W/kg <span class="tier-tag">{{ item.tier }}</span>
+              {{ item.wkg }} W/kg <span class="tier-tag">{{ item.tier && t(`tiers.${item.tier.replaceAll(" ", "_")}`) }}</span>
             </span>
-            <span v-else class="legend-value muted">No data yet</span>
+            <span v-else class="legend-value muted">{{ $t("profileComponents.noData") }}</span>
           </div>
         </div>
 
@@ -91,8 +91,8 @@ onMounted(async () => {
   try {
     data.value = await $fetch("/api/power-profile");
   } catch (err: any) {
-    const fallback = t("notifications.loadPowerProfileFailed");
-    error.value = fallback;
+    error.value = "notifications.loadPowerProfileFailed";
+    const fallback = t(error.value);
     appToast.error(err, fallback, { toastId: "power-profile-load-failed" });
   } finally {
     loading.value = false;
