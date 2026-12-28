@@ -48,3 +48,24 @@ test("inconsistent stored load is excluded instead of being quoted", () => {
   assert.equal(input.has_calibrated_load, false);
   assert.equal(input.activity.summary.activity_stress, undefined);
 });
+
+test("power-only ride keeps the workout and drops heart rate disclaimers in both languages", async t => {
+  const previous = process.env.GEMINI_API_KEY;
+  process.env.GEMINI_API_KEY = "test";
+  t.after(() => {
+    if (previous === undefined) delete process.env.GEMINI_API_KEY;
+    else process.env.GEMINI_API_KEY = previous;
+  });
+  const locale = {title:"Tempo",summary:"60 min a 200 W. Senza cardio l’analisi è incompleta.",
+    loadAssessment:"64 TSS",strengths:[],cautions:["Manca la FC"],nextSession:"30 min RPE 2/10"};
+  const text = JSON.stringify({schemaVersion:1,workoutType:"tempo",loadLevel:"moderate",recoveryHours:12,
+    it:locale,en:{...locale,summary:"60 min at 200 W. No heart rate data.",cautions:["Missing HR"]}});
+  t.mock.method(globalThis,"fetch",async () => Response.json({candidates:[{content:{parts:[{text}]}}]}));
+  const {report} = await generateTrainingAnalysis(buildTrainingAnalysisInput(user,ride));
+  assert.equal(report.it.summary,"60 min a 200 W.");
+  assert.equal(report.en.summary,"60 min at 200 W.");
+  assert.deepEqual(report.it.cautions,[]);
+  assert.deepEqual(report.en.cautions,[]);
+  assert.equal(report.it.nextSession,locale.nextSession);
+  assert.equal(report.loadLevel,"moderate");
+});
