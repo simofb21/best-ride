@@ -54,20 +54,20 @@
     "custom": "Custom"
   },
   "site-info": {
-    "about": "Best Ride analyzes your cycling activities directly from your .fit files — no manual data entry. Upload a ride and get an instant, detailed breakdown of your performance.",
+    "about": "See how your cycling has improved. Best Ride compares each ride with your personal bests. All you need to get started is a ride file from your bike computer.",
 
     "steps": {
       "upload": {
-        "title": "1. Upload",
-        "description": "Drop your .fit file from any bike computer or app, or the zip file that contains it."
+        "title": "1. Set up your profile",
+        "description": "Sign in for free with Google and complete your profile. Your weight and FTP help tailor the analysis."
       },
       "analyze": {
-        "title": "2. Analyze",
-        "description": "Get your full power curve, speed, cadence and heart rate breakdown"
+        "title": "2. Import a ride",
+        "description": "Upload a .fit file or a ZIP containing one .fit file. On Android you can also share the file with the installed web app."
       },
       "records": {
-        "title": "3. Beat your records",
-        "description": "Every ride is checked against your personal bests, automatically"
+        "title": "3. Analyze and save",
+        "description": "Review the preview and save the ride to update your records. Your first saved ride sets the baseline for future rides."
       }
     },
 
@@ -82,7 +82,7 @@
     "cta": {
       "getStarted": "Get started — it's free",
       "alreadyAccount": "Already have an account?",
-      "seeHowItWorks": "See how it works"
+      "seeHowItWorks": "Open the first ride tutorial"
     }
   },
   "dashboard": {
@@ -185,14 +185,14 @@
 
     "mobileSections": {
       "setup": "1. Registration & Profile",
-      "upload": "2. Uploading .FIT Files",
+      "upload": "2. Upload or share a ride",
       "features": "3. Analytics, Sharing & Records"
     },
 
     "steps": [
       {
         "title": "Registration",
-        "description": "By registering, you allow us to process essential personal information. This enables us to provide deeper, more accurate, and complete analytics."
+        "description": "Select “Continue with Google” and choose the account you want to use for your rides and records."
       },
       {
         "title": "Profile Setup",
@@ -204,12 +204,12 @@
         "description": "From the records page, you can manually enter your historical best power outputs and performances. If you prefer to skip this, tracking will begin automatically from your first uploaded activity."
       },
       {
-        "title": "Activity Upload (.FIT)",
-        "description": "Upload the .fit file exported by your bike computer or its app. You can also upload a .zip archive containing a single .fit file.",
+        "title": "Import a ride",
+        "description": "Export the activity from your bike computer or its app. On the upload page, select the .fit file or a ZIP containing one .fit file, then choose “Analyze ride”.",
         "infoBox": {
-          "title": "Example for Bryton (Active App):",
-          "description": "In Bryton Active, share the activity as a .zip archive and save it to Google Drive. If it contains a single .fit file, upload the ZIP directly to Best Ride.",
-          "note": "* We are working on automatic direct syncing, but this manual step is currently required."
+          "title": "Share directly with Best Ride on Android",
+          "description": "Open Best Ride in Chrome and install the web app from the browser menu. Open it and sign in. In Files or an app such as Bryton Active, select the ride’s .fit or .zip file and choose Share → Best Ride. Check the filename and tap “Analyze ride”.",
+          "note": "If Best Ride is missing from the share menu or the app only shares a link, save the file to your device and select it on the upload page."
         }
       },
       {

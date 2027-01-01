@@ -570,4 +570,15 @@ async function performDeleteRecord() {
   background: var(--bg);
   color: var(--text);
 }
+
+@media (max-width: 600px) {
+  .custom-records-page {
+    padding: 24px 16px;
+  }
+
+  .custom-records-page h1 {
+    font-size: clamp(1.125rem, 5.5vw, 1.375rem);
+    line-height: 1.25;
+  }
+}
 </style>

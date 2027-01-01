@@ -83,8 +83,13 @@ Grafico radar con 8 assi che mostra il profilo fisiologico del ciclista (neuromu
 ### Profilo atleta
 Zone di allenamento personalizzate basate su FTP e soglia anaerobica, con w/kg e messaggio motivazionale basato sul livello.
 
-### PWA installabile
-Su Android apri il sito HTTPS in Chrome e installa Best Ride. Apri l’app e accedi. Da File seleziona un `.fit` o uno `.zip` e scegli **Condividi → Best Ride**. Controlla il nome e avvia l’analisi. Se il dispositivo non offre questa opzione, seleziona il file nella pagina di caricamento.
+### Prima uscita e condivisione su Android
+
+Dalla home puoi aprire il tutorial anche prima di registrarti. Accedi con Google e completa il profilo.
+
+1. Apri Best Ride in Chrome su Android, installa la web app dal menu del browser e accedi nell’app installata.
+2. Da File o dall’app del ciclocomputer, condividi il file `.fit` o `.zip` con **Condividi → Best Ride**. Se Best Ride non compare o l’app condivide solo un link, salva il file e selezionalo nella pagina di caricamento.
+3. Controlla il nome del file e premi **Analizza pedalata**. Verifica l’anteprima e scegli **Salva attività** per aggiornare i record.
 
 Lo ZIP deve contenere una sola attività FIT, anche in una sottocartella. Sono ammessi file accessori. Il limite è 25 MB sia per lo ZIP sia per il FIT estratto. La condivisione usa la cache locale durante l’accesso. L’app rimuove il file dalla cache quando lo recupera. I file abbandonati scadono dopo 15 minuti e vengono eliminati alla condivisione successiva.
 
@@ -258,8 +263,13 @@ Radar chart with 8 axes showing the cyclist's physiological profile (neuromuscul
 ### Athlete Profile
 Personalized training zones based on FTP and anaerobic threshold, with W/kg display and motivational message based on current level.
 
-### Installable PWA
-On Android install Best Ride from the HTTPS site in Chrome, open it and sign in. In Files select a `.fit` or `.zip` and choose **Share → Best Ride**. Check the filename and start analysis. If sharing is unavailable, choose the file on the upload page.
+### First ride and sharing on Android
+
+You can open the tutorial from the home page before signing up. Sign in with Google and complete your profile.
+
+1. Open Best Ride in Chrome on Android, install the web app from the browser menu and sign in to the installed app.
+2. In Files or your bike computer’s app, select the `.fit` or `.zip` file and choose **Share → Best Ride**. If Best Ride is missing or the app only shares a link, save the file and select it on the upload page.
+3. Check the filename and tap **Analyze ride**. Review the preview and choose **Save activity** to update your records.
 
 ZIP archives can include folders and extra files alongside one FIT activity. Both the archive and the extracted FIT must be at most 25 MB each. Shared files are cached locally during sign-in and removed on retrieval. Abandoned files expire after 15 minutes and are removed on the next share.
 

@@ -176,6 +176,7 @@
             <p>
               {{ $t("tutorial.steps.3.infoBox.description") }}
             </p>
+            <p>{{ $t("tutorial.steps.3.infoBox.note") }}</p>
           </div>
         </div>
       </div>

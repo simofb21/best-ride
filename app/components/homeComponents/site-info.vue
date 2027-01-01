@@ -4,18 +4,21 @@
       <p>
         {{ $t("site-info.about") }}
       </p>
+      <CtaButton to="/tutorial" secondary>
+        {{ $t("site-info.cta.seeHowItWorks") }}
+      </CtaButton>
     </section>
 
     <section class="steps">
       <StepCard
-        icon="mdi-cloud-upload-outline"
+        icon="mdi-account-outline"
         :title="$t('site-info.steps.upload.title')"
       >
         {{ $t("site-info.steps.upload.description") }}
       </StepCard>
 
       <StepCard
-        icon="mdi-chart-line"
+        icon="mdi-cloud-upload-outline"
         :title="$t('site-info.steps.analyze.title')"
       >
         {{ $t("site-info.steps.analyze.description") }}
@@ -63,10 +66,6 @@
       <CtaButton to="/login">
         {{ $t("site-info.cta.alreadyAccount") }}
       </CtaButton>
-
-      <CtaButton to="/tutorial" secondary>
-        {{ $t("site-info.cta.seeHowItWorks") }}
-      </CtaButton>
     </section>
   </div>
 </template>
@@ -92,8 +91,10 @@
   line-height: 1.6;
   color: var(--text-muted);
 }
-.about strong {
-  color: var(--accent-strong);
+.about {
+  display: grid;
+  justify-items: center;
+  gap: 16px;
 }
 
 .steps {

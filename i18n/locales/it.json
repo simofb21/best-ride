@@ -53,20 +53,20 @@
     "custom": "Record personalizzati"
   },
   "site-info": {
-    "about": "Best Ride analizza le tue attività ciclistiche direttamente dai tuoi file .fit — nessun inserimento manuale di dati. Carica una pedalata e ottieni un'analisi immediata e dettagliata delle tue performance.",
+    "about": "Scopri dove sei migliorato in bici. Best Ride confronta ogni uscita con i tuoi record. Per iniziare ti basta il file di una pedalata registrata con il ciclocomputer.",
 
     "steps": {
       "upload": {
-        "title": "1. Caricamento",
-        "description": "Carica il file .fit esportato dal ciclocomputer o dalla sua app, anche in formato .zip."
+        "title": "1. Crea il profilo",
+        "description": "Accedi gratis con Google e completa il profilo. Peso e FTP servono a personalizzare l’analisi."
       },
       "analyze": {
-        "title": "2. Analisi",
-        "description": "Ottieni la tua curva di potenza completa, velocità, cadenza e analisi del battito cardiaco"
+        "title": "2. Importa una pedalata",
+        "description": "Carica un file .fit o uno ZIP con un solo .fit. Su Android puoi anche condividere il file con la web app installata."
       },
       "records": {
-        "title": "3. Batti i tuoi record",
-        "description": "Ogni pedalata viene confrontata con i tuoi migliori risultati, automaticamente"
+        "title": "3. Analizza e salva",
+        "description": "Controlla l’anteprima e salva l’attività per aggiornare i record. La prima uscita salvata diventa il riferimento per le successive."
       }
     },
 
@@ -81,7 +81,7 @@
     "cta": {
       "getStarted": "Inizia — è gratuito",
       "alreadyAccount": "Hai già un account?",
-      "seeHowItWorks": "Scopri come funziona"
+      "seeHowItWorks": "Apri il tutorial per la prima uscita"
     }
   },
 
@@ -186,14 +186,14 @@
 
     "mobileSections": {
       "setup": "1. Registrazione & Profilo",
-      "upload": "2. Caricamento File .FIT",
+      "upload": "2. Carica o condividi un’attività",
       "features": "3. Analisi, Condivisione & Record"
     },
 
     "steps": [
       {
         "title": "Registrazione",
-        "description": "Registrandoti ci autorizzi a trattare alcune tue informazioni personali e private. In questo modo le tue analisi saranno più approfondite, accurate e complete."
+        "description": "Seleziona «Continua con Google» e scegli l’account da usare per accedere alle tue attività e ai tuoi record."
       },
       {
         "title": "Completa il profilo",
@@ -205,12 +205,12 @@
         "description": "Dalla pagina dei record, puoi inserire manualmente tutte le tue migliori performance storiche di potenza e non solo. Se preferisci non farlo, la piattaforma inizierà a tracciare automaticamente i tuoi record a partire dalla tua prima attività caricata."
       },
       {
-        "title": "Caricamento Attività (.FIT)",
-        "description": "Carica il file .fit esportato dal ciclocomputer o dalla sua app. Puoi anche caricare un archivio .zip contenente un solo file .fit.",
+        "title": "Importa un’attività",
+        "description": "Esporta l’attività dal ciclocomputer o dalla sua app. Nella pagina di caricamento scegli il file .fit o uno ZIP con un solo .fit, poi premi «Analizza pedalata».",
         "infoBox": {
-          "title": "Esempio per Bryton (App Active):",
-          "description": "Dall’app Bryton Active, condividi l’attività come archivio .zip e salvalo su Google Drive. Se contiene un solo file .fit, puoi caricare direttamente lo ZIP su Best Ride.",
-          "note": "* Stiamo lavorando per rendere l'importazione automatica e immediata, ma al momento è necessario questo passaggio manuale."
+          "title": "Condividi direttamente con Best Ride su Android",
+          "description": "Apri Best Ride in Chrome e installa la web app dal menu del browser. Aprila e accedi. Da File o da un’app come Bryton Active, seleziona il file .fit o .zip dell’uscita e scegli Condividi → Best Ride. Controlla il nome del file e premi «Analizza pedalata».",
+          "note": "Se Best Ride non compare nel menu o l’app condivide solo un link, salva il file sul dispositivo e caricalo dalla pagina di caricamento."
         }
       },
       {
